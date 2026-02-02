@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: workos-db
+    restart: always
+    environment:
+      POSTGRES_USER: workos
+      POSTGRES_PASSWORD: workos123
+      POSTGRES_DB: workos
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  piston:
+    image: ghcr.io/engineer-man/piston
+    container_name: workos-piston
+    restart: always
+    ports:
+      - "2000:2000"
+    privileged: true
+    volumes:
+      - piston_packages:/piston/packages
+
+volumes:
+  postgres_data:
+  piston_packages:

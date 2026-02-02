@@ -1,0 +1,197 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model
+model User {
+  id                String   @id @default(uuid())
+  email             String   @unique
+  username          String   @unique
+  password          String
+  role              Role     @default(USER)
+  githubUsername    String?
+  githubAccessToken String?
+  createdAt         DateTime @default(now())
+
+  submissions       Submission[]
+  jobs              Job[]
+  applications      JobApplication[]
+  githubRepos       GitHubRepo[]
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  COMPANY
+}
+
+// Problem model
+model Problem {
+  id              String     @id @default(uuid())
+  title           String
+  slug            String     @unique
+  difficulty      Difficulty
+  description     String     @db.Text
+  examples        Json
+  constraints     String?    @db.Text
+  starterCode     Json
+  testCases       Json
+  tags            String[]
+  acceptanceRate  Float      @default(0)
+  submissions     Int        @default(0)
+  createdAt       DateTime   @default(now())
+
+  userSubmissions Submission[]
+
+  @@map("problems")
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+// Submission model
+model Submission {
+  id               String   @id @default(uuid())
+  userId           String
+  problemId        String
+  code             String   @db.Text
+  language         Language
+  status           Status
+  runtime          Int?
+  memory           Int?
+  testCasesPassed  Int
+  testCasesTotal   Int
+  submittedAt      DateTime @default(now())
+
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  problem          Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([problemId])
+  @@map("submissions")
+}
+
+enum Language {
+  JAVASCRIPT
+  PYTHON
+  JAVA
+}
+
+enum Status {
+  ACCEPTED
+  WRONG_ANSWER
+  RUNTIME_ERROR
+  TIME_LIMIT
+}
+
+// Job model
+model Job {
+  id               String   @id @default(uuid())
+  companyId        String
+  title            String
+  companyName      String
+  companyLogo      String?
+  description      String   @db.Text
+  location         String
+  type             JobType
+  workMode         WorkMode @default(ONSITE)
+  experienceLevel  ExperienceLevel @default(ENTRY)
+  minExperience    Int      @default(0)
+  maxExperience    Int?
+  salaryMin        Int?
+  salaryMax        Int?
+  salary           String?
+  requirements     String[]
+  skills           String[]
+  benefits         String[]
+  isActive         Boolean  @default(true)
+  applicationCount Int      @default(0)
+  urgentHiring     Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  company          User     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  applications     JobApplication[]
+
+  @@index([companyId])
+  @@index([isActive])
+  @@index([location])
+  @@index([type])
+  @@index([workMode])
+  @@map("jobs")
+}
+
+enum WorkMode {
+  ONSITE
+  REMOTE
+  HYBRID
+}
+
+enum ExperienceLevel {
+  FRESHER
+  ENTRY
+  MID
+  SENIOR
+  LEAD
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+// JobApplication model
+model JobApplication {
+  id           String            @id @default(uuid())
+  jobId        String
+  userId       String
+  coverLetter  String?           @db.Text
+  status       ApplicationStatus @default(PENDING)
+  appliedAt    DateTime          @default(now())
+
+  job          Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, userId])
+  @@index([jobId])
+  @@index([userId])
+  @@map("job_applications")
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWED
+  REJECTED
+  ACCEPTED
+}
+
+// GitHubRepo model (cached)
+model GitHubRepo {
+  id           String   @id @default(uuid())
+  userId       String
+  repoName     String
+  description  String?  @db.Text
+  stars        Int
+  forks        Int
+  language     String?
+  url          String
+  lastSyncedAt DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("github_repos")
+}
