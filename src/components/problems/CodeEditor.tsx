@@ -36,8 +36,8 @@ export function CodeEditor({ code, onChange, language, height = "500px" }: CodeE
           padding: { top: 16, bottom: 16 },
         }}
         loading={
-          <div className="flex items-center justify-center h-full bg-neutral-900">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+          <div className="flex items-center justify-center h-full bg-gray-100">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#800020]"></div>
           </div>
         }
       />

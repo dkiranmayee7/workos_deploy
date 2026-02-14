@@ -117,7 +117,7 @@ export function AIAssistant({
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 h-14 w-14 bg-black text-white rounded-full shadow-lg flex items-center justify-center hover:bg-neutral-800 transition-colors"
+        className="fixed bottom-6 right-6 z-50 h-14 w-14 bg-[#800020] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#9a1a3a] transition-colors"
       >
         <IconSparkles className="h-6 w-6" />
       </motion.button>
@@ -143,21 +143,21 @@ export function AIAssistant({
               className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col"
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 bg-black rounded-lg flex items-center justify-center">
+                  <div className="h-10 w-10 bg-[#800020] rounded-lg flex items-center justify-center">
                     <IconSparkles className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <h2 className="font-semibold text-neutral-900">AI Assistant</h2>
-                    <p className="text-xs text-neutral-500">Powered by Gemini</p>
+                    <h2 className="font-semibold text-gray-900">AI Assistant</h2>
+                    <p className="text-xs text-gray-500">Powered by Gemini</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 hover:bg-neutral-100 rounded-lg transition-colors"
+                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                 >
-                  <IconX className="h-5 w-5 text-neutral-500" />
+                  <IconX className="h-5 w-5 text-gray-500" />
                 </button>
               </div>
 
@@ -172,17 +172,17 @@ export function AIAssistant({
                       disabled={loading}
                       className={`p-4 rounded-xl border-2 transition-all text-left ${
                         activeAction === action.id
-                          ? "border-black bg-neutral-50"
-                          : "border-neutral-200 hover:border-neutral-300"
+                          ? "border-[#800020] bg-red-50"
+                          : "border-gray-200 hover:border-gray-300"
                       } disabled:opacity-50 disabled:cursor-not-allowed`}
                     >
                       <action.icon className={`h-5 w-5 mb-2 ${
-                        activeAction === action.id ? "text-black" : "text-neutral-400"
+                        activeAction === action.id ? "text-[#800020]" : "text-gray-400"
                       }`} />
-                      <div className="font-medium text-sm text-neutral-900">
+                      <div className="font-medium text-sm text-gray-900">
                         {action.label}
                       </div>
-                      <div className="text-xs text-neutral-500 mt-1">
+                      <div className="text-xs text-gray-500 mt-1">
                         {action.description}
                       </div>
                     </button>
@@ -192,7 +192,7 @@ export function AIAssistant({
                 {/* Response */}
                 {loading && (
                   <div className="flex items-center justify-center py-12">
-                    <IconLoader2 className="h-8 w-8 text-neutral-400 animate-spin" />
+                    <IconLoader2 className="h-8 w-8 text-gray-400 animate-spin" />
                   </div>
                 )}
 
@@ -200,7 +200,7 @@ export function AIAssistant({
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-neutral-50 rounded-xl p-4 border border-neutral-200"
+                    className="bg-gray-50 rounded-xl p-4 border border-gray-200"
                   >
                     <div className="prose prose-sm max-w-none prose-neutral">
                       <ReactMarkdown>{response}</ReactMarkdown>
@@ -209,7 +209,7 @@ export function AIAssistant({
                 )}
 
                 {!response && !loading && (
-                  <div className="text-center py-12 text-neutral-400">
+                  <div className="text-center py-12 text-gray-400">
                     <IconSparkles className="h-12 w-12 mx-auto mb-3 opacity-50" />
                     <p className="text-sm">Select an action above to get AI assistance</p>
                   </div>
@@ -217,8 +217,8 @@ export function AIAssistant({
               </div>
 
               {/* Footer */}
-              <div className="px-6 py-4 border-t border-neutral-200 bg-neutral-50">
-                <p className="text-xs text-neutral-500 text-center">
+              <div className="px-6 py-4 border-t border-gray-200 bg-gray-50">
+                <p className="text-xs text-gray-500 text-center">
                   AI responses are generated and may not always be accurate. Use as a learning aid.
                 </p>
               </div>

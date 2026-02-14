@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
+import { Navbar } from "@/components/layout/Navbar";
 
 export default async function MainLayout({
   children,
@@ -12,5 +13,10 @@ export default async function MainLayout({
     redirect("/login");
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      <Navbar user={user} />
+      {children}
+    </>
+  );
 }

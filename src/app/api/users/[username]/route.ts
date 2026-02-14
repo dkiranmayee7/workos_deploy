@@ -16,6 +16,10 @@ export async function GET(
         email: true,
         role: true,
         githubUsername: true,
+        companyName: true,
+        companyLogo: true,
+        companyDescription: true,
+        companyWebsite: true,
         createdAt: true,
       },
     });
@@ -27,7 +31,45 @@ export async function GET(
       );
     }
 
-    // Get solved problems
+    // For company users, return company-specific data
+    if (user.role === 'COMPANY') {
+      const jobs = await prisma.job.findMany({
+        where: { companyId: user.id },
+        include: {
+          _count: {
+            select: { applications: true },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+      });
+
+      const totalApplications = jobs.reduce(
+        (sum, job) => sum + job._count.applications,
+        0
+      );
+
+      return NextResponse.json({
+        user,
+        isCompany: true,
+        jobs: jobs.map((job) => ({
+          id: job.id,
+          title: job.title,
+          location: job.location,
+          type: job.type,
+          workMode: job.workMode,
+          isActive: job.isActive,
+          applicationCount: job._count.applications,
+          createdAt: job.createdAt,
+        })),
+        stats: {
+          totalJobs: jobs.length,
+          activeJobs: jobs.filter((j) => j.isActive).length,
+          totalApplications,
+        },
+      });
+    }
+
+    // For student users, return student-specific data
     const solvedSubmissions = await prisma.submission.findMany({
       where: {
         userId: user.id,
@@ -49,7 +91,6 @@ export async function GET(
       orderBy: { submittedAt: 'desc' },
     });
 
-    // Get GitHub repos (note: model is GitHubRepo with capital H)
     let githubRepos: any[] = [];
     try {
       githubRepos = await prisma.gitHubRepo.findMany({
@@ -63,6 +104,7 @@ export async function GET(
 
     return NextResponse.json({
       user,
+      isCompany: false,
       solvedProblems: solvedSubmissions.map((s) => ({
         ...s.problem,
         solvedAt: s.submittedAt,

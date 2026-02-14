@@ -41,7 +41,9 @@ export async function POST(request: NextRequest) {
         email: validatedData.email,
         username: validatedData.username,
         password: hashedPassword,
-        role: validatedData.role || 'USER',
+        role: validatedData.role || 'STUDENT',
+        companyName: validatedData.role === 'COMPANY' ? validatedData.companyName : null,
+        companyWebsite: validatedData.role === 'COMPANY' ? validatedData.companyWebsite : null,
       },
     });
 

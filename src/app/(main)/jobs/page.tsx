@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import {
   IconSearch,
@@ -54,8 +53,13 @@ type JobType = "FULL_TIME" | "PART_TIME" | "CONTRACT" | "INTERNSHIP";
 type WorkMode = "ONSITE" | "REMOTE" | "HYBRID";
 type ExperienceLevel = "FRESHER" | "ENTRY" | "MID" | "SENIOR" | "LEAD";
 
+interface UserData {
+  role?: string;
+}
+
 export default function JobsPage() {
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [userData, setUserData] = useState<UserData | null>(null);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<JobType | null>(null);
   const [workModeFilter, setWorkModeFilter] = useState<WorkMode | null>(null);
@@ -67,11 +71,26 @@ export default function JobsPage() {
 
   useEffect(() => {
     fetchJobs();
+    fetchUserData();
     const saved = localStorage.getItem("savedJobs");
     if (saved) {
       setSavedJobs(new Set(JSON.parse(saved)));
     }
   }, []);
+
+  const fetchUserData = async () => {
+    try {
+      const res = await fetch("/api/auth/me");
+      if (res.ok) {
+        const data = await res.json();
+        setUserData(data);
+      }
+    } catch (error) {
+      console.error("Failed to fetch user data:", error);
+    }
+  };
+
+  const isCompany = userData?.role === "COMPANY";
 
   const fetchJobs = async () => {
     try {
@@ -158,39 +177,58 @@ export default function JobsPage() {
     }
   };
 
+  const getCompanyInitials = (name: string) => {
+    return name
+      .split(" ")
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
+  const getCompanyColor = (name: string) => {
+    const colors = [
+      { bg: "bg-blue-500", text: "text-white" },
+      { bg: "bg-green-500", text: "text-white" },
+      { bg: "bg-purple-500", text: "text-white" },
+      { bg: "bg-orange-500", text: "text-white" },
+      { bg: "bg-pink-500", text: "text-white" },
+      { bg: "bg-indigo-500", text: "text-white" },
+      { bg: "bg-teal-500", text: "text-white" },
+      { bg: "bg-red-500", text: "text-white" },
+      { bg: "bg-cyan-500", text: "text-white" },
+      { bg: "bg-amber-500", text: "text-white" },
+    ];
+    const index = name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0) % colors.length;
+    return colors[index];
+  };
+
   const formatJobType = (type: string) => type.replace("_", " ");
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case "FULL_TIME": return "text-emerald-400 border-emerald-400/30 bg-emerald-400/10";
-      case "INTERNSHIP": return "text-purple-400 border-purple-400/30 bg-purple-400/10";
-      case "CONTRACT": return "text-amber-400 border-amber-400/30 bg-amber-400/10";
-      case "PART_TIME": return "text-blue-400 border-blue-400/30 bg-blue-400/10";
-      default: return "text-neutral-400 border-neutral-400/30 bg-neutral-400/10";
+      case "FULL_TIME": return "text-blue-700 border-blue-200 bg-blue-50";
+      case "INTERNSHIP": return "text-purple-700 border-purple-200 bg-purple-50";
+      case "CONTRACT": return "text-orange-700 border-orange-200 bg-orange-50";
+      case "PART_TIME": return "text-green-700 border-green-200 bg-green-50";
+      default: return "text-gray-600 border-gray-200 bg-gray-50";
     }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="h-16 w-16 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="h-16 w-16 rounded-full border-2 border-gray-200 border-t-[#800020] animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white">
       {/* Background Effects */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl" />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-gray-100 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gray-50 rounded-full blur-3xl" />
       </div>
 
       <div className="relative container mx-auto px-4 py-8 max-w-7xl">
@@ -202,17 +240,19 @@ export default function JobsPage() {
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-white mb-2">Jobs in India</h1>
-              <p className="text-neutral-400">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Jobs in India</h1>
+              <p className="text-gray-500">
                 Discover {stats.total} opportunities at top tech companies
               </p>
             </div>
-            <Link href="/jobs/new">
-              <button className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-black rounded-lg font-medium hover:bg-neutral-200 transition-colors">
-                <IconBriefcase className="h-5 w-5" />
-                Post a Job
-              </button>
-            </Link>
+            {isCompany && (
+              <Link href="/jobs/new">
+                <button className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#800020] text-white rounded-lg font-medium hover:bg-[#9a1a3a] transition-colors">
+                  <IconBriefcase className="h-5 w-5" />
+                  Post a Job
+                </button>
+              </Link>
+            )}
           </div>
         </motion.div>
 
@@ -222,15 +262,15 @@ export default function JobsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="rounded-xl p-4 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-4 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-white rounded-lg flex items-center justify-center">
-                <IconBriefcase className="h-5 w-5 text-black" />
+              <div className="h-10 w-10 bg-[#800020] rounded-lg flex items-center justify-center">
+                <IconBriefcase className="h-5 w-5 text-white" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.total}</div>
-                <div className="text-sm text-neutral-400">Total Jobs</div>
+                <div className="text-2xl font-bold text-gray-900">{stats.total}</div>
+                <div className="text-sm text-gray-500">Total Jobs</div>
               </div>
             </div>
           </motion.div>
@@ -239,15 +279,15 @@ export default function JobsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="rounded-xl p-4 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-4 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-emerald-500 rounded-lg flex items-center justify-center">
-                <IconTrendingUp className="h-5 w-5 text-white" />
+              <div className="h-10 w-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                <IconTrendingUp className="h-5 w-5 text-blue-600" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.fullTime}</div>
-                <div className="text-sm text-neutral-400">Full-time</div>
+                <div className="text-2xl font-bold text-gray-900">{stats.fullTime}</div>
+                <div className="text-sm text-gray-500">Full-time</div>
               </div>
             </div>
           </motion.div>
@@ -256,15 +296,15 @@ export default function JobsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="rounded-xl p-4 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-4 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-blue-500 rounded-lg flex items-center justify-center">
-                <IconWorld className="h-5 w-5 text-white" />
+              <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center">
+                <IconWorld className="h-5 w-5 text-green-600" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.remote}</div>
-                <div className="text-sm text-neutral-400">Remote</div>
+                <div className="text-2xl font-bold text-gray-900">{stats.remote}</div>
+                <div className="text-sm text-gray-500">Remote</div>
               </div>
             </div>
           </motion.div>
@@ -273,15 +313,15 @@ export default function JobsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="rounded-xl p-4 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-4 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-red-500 rounded-lg flex items-center justify-center">
-                <IconFlame className="h-5 w-5 text-white" />
+              <div className="h-10 w-10 bg-red-100 rounded-lg flex items-center justify-center">
+                <IconFlame className="h-5 w-5 text-red-600" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">{stats.urgent}</div>
-                <div className="text-sm text-neutral-400">Urgent Hiring</div>
+                <div className="text-2xl font-bold text-gray-900">{stats.urgent}</div>
+                <div className="text-sm text-gray-500">Urgent Hiring</div>
               </div>
             </div>
           </motion.div>
@@ -294,16 +334,16 @@ export default function JobsPage() {
           transition={{ delay: 0.3 }}
           className="mb-6"
         >
-          <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
+          <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
             <div className="p-4 flex flex-col lg:flex-row gap-4">
               <div className="flex-1 relative">
-                <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-neutral-500" />
+                <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                 <input
                   type="text"
                   placeholder="Search jobs, companies, or skills..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-white/30 transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-300 focus:ring-2 focus:ring-[#800020]/20 transition-all"
                 />
               </div>
 
@@ -312,8 +352,8 @@ export default function JobsPage() {
                   onClick={() => setTypeFilter(null)}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     typeFilter === null
-                      ? "bg-white text-black"
-                      : "bg-white/10 text-neutral-400 hover:bg-white/20"
+                      ? "bg-[#800020] text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
                   All Jobs
@@ -322,8 +362,8 @@ export default function JobsPage() {
                   onClick={() => setTypeFilter(typeFilter === "FULL_TIME" ? null : "FULL_TIME")}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     typeFilter === "FULL_TIME"
-                      ? "bg-emerald-500 text-white"
-                      : "bg-white/10 text-neutral-400 hover:bg-emerald-500/20 hover:text-emerald-400"
+                      ? "bg-blue-500 text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-blue-100"
                   }`}
                 >
                   Full-time
@@ -333,7 +373,7 @@ export default function JobsPage() {
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     typeFilter === "INTERNSHIP"
                       ? "bg-purple-500 text-white"
-                      : "bg-white/10 text-neutral-400 hover:bg-purple-500/20 hover:text-purple-400"
+                      : "bg-gray-100 text-gray-600 hover:bg-purple-100"
                   }`}
                 >
                   Internship
@@ -342,8 +382,8 @@ export default function JobsPage() {
                   onClick={() => setWorkModeFilter(workModeFilter === "REMOTE" ? null : "REMOTE")}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     workModeFilter === "REMOTE"
-                      ? "bg-blue-500 text-white"
-                      : "bg-white/10 text-neutral-400 hover:bg-blue-500/20 hover:text-blue-400"
+                      ? "bg-green-500 text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-green-100"
                   }`}
                 >
                   Remote
@@ -352,8 +392,8 @@ export default function JobsPage() {
                   onClick={() => setShowFilters(!showFilters)}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-2 ${
                     showFilters || hasActiveFilters
-                      ? "bg-white text-black"
-                      : "bg-white/10 text-neutral-400 hover:bg-white/20"
+                      ? "bg-[#800020] text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
                   <IconFilter className="h-4 w-4" />
@@ -370,14 +410,14 @@ export default function JobsPage() {
                   exit={{ height: 0, opacity: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="p-4 border-t border-white/10 bg-white/5">
+                  <div className="p-4 border-t border-gray-200 bg-gray-50">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div>
-                        <label className="text-sm font-medium text-neutral-400 mb-2 block">Work Mode</label>
+                        <label className="text-sm font-medium text-gray-500 mb-2 block">Work Mode</label>
                         <select
                           value={workModeFilter || ""}
                           onChange={(e) => setWorkModeFilter(e.target.value as WorkMode || null)}
-                          className="w-full px-3 py-2 border border-white/10 rounded-lg bg-white/5 text-white focus:outline-none focus:border-white/30 text-sm"
+                          className="w-full px-3 py-2 border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:border-gray-300 text-sm"
                         >
                           <option value="">All Modes</option>
                           <option value="ONSITE">On-site</option>
@@ -387,11 +427,11 @@ export default function JobsPage() {
                       </div>
 
                       <div>
-                        <label className="text-sm font-medium text-neutral-400 mb-2 block">Experience</label>
+                        <label className="text-sm font-medium text-gray-500 mb-2 block">Experience</label>
                         <select
                           value={experienceFilter || ""}
                           onChange={(e) => setExperienceFilter(e.target.value as ExperienceLevel || null)}
-                          className="w-full px-3 py-2 border border-white/10 rounded-lg bg-white/5 text-white focus:outline-none focus:border-white/30 text-sm"
+                          className="w-full px-3 py-2 border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:border-gray-300 text-sm"
                         >
                           <option value="">All Levels</option>
                           <option value="FRESHER">Fresher (0-1 years)</option>
@@ -403,11 +443,11 @@ export default function JobsPage() {
                       </div>
 
                       <div>
-                        <label className="text-sm font-medium text-neutral-400 mb-2 block">Location</label>
+                        <label className="text-sm font-medium text-gray-500 mb-2 block">Location</label>
                         <select
                           value={locationFilter}
                           onChange={(e) => setLocationFilter(e.target.value)}
-                          className="w-full px-3 py-2 border border-white/10 rounded-lg bg-white/5 text-white focus:outline-none focus:border-white/30 text-sm"
+                          className="w-full px-3 py-2 border border-gray-200 rounded-lg bg-white text-gray-700 focus:outline-none focus:border-gray-300 text-sm"
                         >
                           <option value="">All Locations</option>
                           {locations.map((loc) => (
@@ -420,7 +460,7 @@ export default function JobsPage() {
                         {hasActiveFilters && (
                           <button
                             onClick={clearFilters}
-                            className="w-full px-3 py-2 rounded-lg text-sm font-medium bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30 flex items-center justify-center gap-1"
+                            className="w-full px-3 py-2 rounded-lg text-sm font-medium bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 flex items-center justify-center gap-1"
                           >
                             <IconX className="h-4 w-4" />
                             Clear All
@@ -442,12 +482,12 @@ export default function JobsPage() {
           transition={{ delay: 0.35 }}
           className="flex items-center justify-between mb-4"
         >
-          <p className="text-sm text-neutral-500">
-            Showing <span className="font-medium text-white">{filteredJobs.length}</span> jobs
+          <p className="text-sm text-gray-500">
+            Showing <span className="font-medium text-gray-900">{filteredJobs.length}</span> jobs
           </p>
           <button
             onClick={fetchJobs}
-            className="text-sm text-neutral-500 hover:text-white flex items-center gap-1"
+            className="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1"
           >
             <IconRefresh className="h-4 w-4" />
             Refresh
@@ -467,25 +507,20 @@ export default function JobsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(index * 0.05, 0.5) }}
               >
-                <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 hover:bg-white/10 transition-all group">
+                <div className="rounded-xl border border-gray-200 bg-white shadow-sm p-6 hover:shadow-md transition-all group">
                   <div className="flex gap-4">
                     {/* Company Logo */}
                     <div className="flex-shrink-0">
-                      {job.companyLogo ? (
-                        <div className="h-14 w-14 rounded-xl bg-white/10 border border-white/10 overflow-hidden">
-                          <Image
-                            src={job.companyLogo}
-                            alt={job.companyName}
-                            width={56}
-                            height={56}
-                            className="object-contain p-1"
-                          />
-                        </div>
-                      ) : (
-                        <div className="h-14 w-14 bg-white/10 rounded-xl flex items-center justify-center border border-white/10">
-                          <IconBuilding className="h-7 w-7 text-neutral-500" />
-                        </div>
-                      )}
+                      {(() => {
+                        const color = getCompanyColor(job.companyName);
+                        return (
+                          <div className={`h-14 w-14 rounded-xl ${color.bg} flex items-center justify-center shadow-sm`}>
+                            <span className={`text-lg font-bold ${color.text}`}>
+                              {getCompanyInitials(job.companyName)}
+                            </span>
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Job Details */}
@@ -494,7 +529,7 @@ export default function JobsPage() {
                         <div>
                           <div className="flex items-center gap-2 mb-1">
                             {job.urgentHiring && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-500/20 text-red-400 text-xs font-medium rounded-full border border-red-500/30">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-50 text-red-600 text-xs font-medium rounded-full border border-red-200">
                                 <IconFlame className="h-3 w-3" />
                                 Urgent
                               </span>
@@ -504,20 +539,20 @@ export default function JobsPage() {
                             </span>
                           </div>
                           <Link href={`/jobs/${job.id}`}>
-                            <h3 className="text-lg font-semibold text-white hover:text-neutral-300 transition-colors flex items-center gap-2">
+                            <h3 className="text-lg font-semibold text-gray-900 hover:text-[#800020] transition-colors flex items-center gap-2">
                               {job.title}
                               <IconArrowRight className="h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                             </h3>
                           </Link>
-                          <p className="text-neutral-400 font-medium">{job.companyName}</p>
+                          <p className="text-gray-600 font-medium">{job.companyName}</p>
                         </div>
 
                         <button
                           onClick={() => toggleSaveJob(job.id)}
                           className={`p-2 rounded-lg transition-all ${
                             isSaved
-                              ? "text-amber-400 bg-amber-400/20"
-                              : "text-neutral-600 hover:text-neutral-400 hover:bg-white/10"
+                              ? "text-[#800020] bg-red-50"
+                              : "text-gray-400 hover:text-gray-600 hover:bg-gray-100"
                           }`}
                         >
                           {isSaved ? (
@@ -529,7 +564,7 @@ export default function JobsPage() {
                       </div>
 
                       {/* Meta Info */}
-                      <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-neutral-500">
+                      <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-gray-500">
                         <span className="flex items-center gap-1.5">
                           <IconMapPin className="h-4 w-4" />
                           {job.location}
@@ -543,7 +578,7 @@ export default function JobsPage() {
                           {job.minExperience}-{job.maxExperience || "10+"} years
                         </span>
                         {job.salary && (
-                          <span className="flex items-center gap-1.5 font-medium text-neutral-300">
+                          <span className="flex items-center gap-1.5 font-medium text-gray-700">
                             <IconCurrencyRupee className="h-4 w-4" />
                             {job.salary}
                           </span>
@@ -555,21 +590,21 @@ export default function JobsPage() {
                         {job.skills.slice(0, 5).map((skill) => (
                           <span
                             key={skill}
-                            className="px-2.5 py-1 bg-white/10 text-neutral-400 text-xs font-medium rounded-md border border-white/5"
+                            className="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-md"
                           >
                             {skill}
                           </span>
                         ))}
                         {job.skills.length > 5 && (
-                          <span className="px-2.5 py-1 text-neutral-500 text-xs">
+                          <span className="px-2.5 py-1 text-gray-400 text-xs">
                             +{job.skills.length - 5} more
                           </span>
                         )}
                       </div>
 
                       {/* Footer */}
-                      <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/10">
-                        <span className="text-xs text-neutral-500 flex items-center gap-1">
+                      <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-200">
+                        <span className="text-xs text-gray-400 flex items-center gap-1">
                           <IconClock className="h-3.5 w-3.5" />
                           Posted {new Date(job.createdAt).toLocaleDateString("en-IN", {
                             day: "numeric",
@@ -578,7 +613,7 @@ export default function JobsPage() {
                           })}
                         </span>
                         <Link href={`/jobs/${job.id}`}>
-                          <button className="px-4 py-2 bg-white text-black text-sm font-medium rounded-lg hover:bg-neutral-200 transition-colors">
+                          <button className="px-4 py-2 bg-[#800020] text-white text-sm font-medium rounded-lg hover:bg-[#9a1a3a] transition-colors">
                             View Details
                           </button>
                         </Link>
@@ -596,16 +631,16 @@ export default function JobsPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-xl border border-white/10 bg-white/5 p-12 text-center"
+            className="rounded-xl border border-gray-200 bg-white p-12 text-center shadow-sm"
           >
-            <div className="h-16 w-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <IconBriefcase className="h-8 w-8 text-neutral-500" />
+            <div className="h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <IconBriefcase className="h-8 w-8 text-gray-400" />
             </div>
-            <h3 className="text-lg font-medium text-white mb-1">No jobs found</h3>
-            <p className="text-neutral-500 mb-4">Try adjusting your filters or search terms</p>
+            <h3 className="text-lg font-medium text-gray-900 mb-1">No jobs found</h3>
+            <p className="text-gray-500 mb-4">Try adjusting your filters or search terms</p>
             <button
               onClick={clearFilters}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white text-black rounded-lg font-medium hover:bg-neutral-200 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#800020] text-white rounded-lg font-medium hover:bg-[#9a1a3a] transition-colors"
             >
               <IconRefresh className="h-4 w-4" />
               Reset Filters

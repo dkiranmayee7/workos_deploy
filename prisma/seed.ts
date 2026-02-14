@@ -21,8 +21,437 @@ async function main() {
     console.log("No existing data to clear");
   }
 
-  // Create problems
+  // Create problems - Starting with Beginner-friendly problems
   const problems = [
+    // ===== BEGINNER PROBLEMS (Very Easy - Math & Basics) =====
+    {
+      title: "Add Two Numbers",
+      slug: "add-two-numbers-simple",
+      difficulty: "EASY" as const,
+      description: `Write a function that takes two numbers as input and returns their sum.
+
+This is a great first problem to get familiar with the coding environment!`,
+      examples: [
+        {
+          input: "a = 2, b = 3",
+          output: "5",
+          explanation: "2 + 3 = 5",
+        },
+        {
+          input: "a = -1, b = 1",
+          output: "0",
+          explanation: "-1 + 1 = 0",
+        },
+      ],
+      constraints: "• -1000 <= a, b <= 1000",
+      starterCode: {
+        javascript: `function add(a, b) {
+  // Return the sum of a and b
+}`,
+        python: `def add(a, b):
+    # Return the sum of a and b
+    pass`,
+        java: `public int add(int a, int b) {
+    // Return the sum of a and b
+}`,
+      },
+      testCases: [
+        { input: "2\n3", expectedOutput: "5", isHidden: false },
+        { input: "-1\n1", expectedOutput: "0", isHidden: false },
+        { input: "100\n200", expectedOutput: "300", isHidden: true },
+      ],
+      tags: ["math", "beginner"],
+    },
+    {
+      title: "Subtract Two Numbers",
+      slug: "subtract-two-numbers",
+      difficulty: "EASY" as const,
+      description: `Write a function that takes two numbers as input and returns their difference (first minus second).`,
+      examples: [
+        {
+          input: "a = 5, b = 3",
+          output: "2",
+          explanation: "5 - 3 = 2",
+        },
+        {
+          input: "a = 10, b = 15",
+          output: "-5",
+          explanation: "10 - 15 = -5",
+        },
+      ],
+      constraints: "• -1000 <= a, b <= 1000",
+      starterCode: {
+        javascript: `function subtract(a, b) {
+  // Return a minus b
+}`,
+        python: `def subtract(a, b):
+    # Return a minus b
+    pass`,
+        java: `public int subtract(int a, int b) {
+    // Return a minus b
+}`,
+      },
+      testCases: [
+        { input: "5\n3", expectedOutput: "2", isHidden: false },
+        { input: "10\n15", expectedOutput: "-5", isHidden: false },
+        { input: "0\n0", expectedOutput: "0", isHidden: true },
+      ],
+      tags: ["math", "beginner"],
+    },
+    {
+      title: "Multiply Two Numbers",
+      slug: "multiply-two-numbers",
+      difficulty: "EASY" as const,
+      description: `Write a function that takes two numbers as input and returns their product.`,
+      examples: [
+        {
+          input: "a = 4, b = 5",
+          output: "20",
+          explanation: "4 × 5 = 20",
+        },
+        {
+          input: "a = -3, b = 7",
+          output: "-21",
+          explanation: "-3 × 7 = -21",
+        },
+      ],
+      constraints: "• -100 <= a, b <= 100",
+      starterCode: {
+        javascript: `function multiply(a, b) {
+  // Return a times b
+}`,
+        python: `def multiply(a, b):
+    # Return a times b
+    pass`,
+        java: `public int multiply(int a, int b) {
+    // Return a times b
+}`,
+      },
+      testCases: [
+        { input: "4\n5", expectedOutput: "20", isHidden: false },
+        { input: "-3\n7", expectedOutput: "-21", isHidden: false },
+        { input: "0\n100", expectedOutput: "0", isHidden: true },
+      ],
+      tags: ["math", "beginner"],
+    },
+    {
+      title: "Divide Two Numbers",
+      slug: "divide-two-numbers",
+      difficulty: "EASY" as const,
+      description: `Write a function that takes two numbers as input and returns the result of dividing the first by the second.
+
+Return the integer part of the division (floor division). If the divisor is 0, return 0.`,
+      examples: [
+        {
+          input: "a = 10, b = 2",
+          output: "5",
+          explanation: "10 ÷ 2 = 5",
+        },
+        {
+          input: "a = 7, b = 3",
+          output: "2",
+          explanation: "7 ÷ 3 = 2 (integer division)",
+        },
+        {
+          input: "a = 5, b = 0",
+          output: "0",
+          explanation: "Division by zero returns 0",
+        },
+      ],
+      constraints: "• -1000 <= a, b <= 1000",
+      starterCode: {
+        javascript: `function divide(a, b) {
+  // Return a divided by b (integer division)
+  // Return 0 if b is 0
+}`,
+        python: `def divide(a, b):
+    # Return a divided by b (integer division)
+    # Return 0 if b is 0
+    pass`,
+        java: `public int divide(int a, int b) {
+    // Return a divided by b (integer division)
+    // Return 0 if b is 0
+}`,
+      },
+      testCases: [
+        { input: "10\n2", expectedOutput: "5", isHidden: false },
+        { input: "7\n3", expectedOutput: "2", isHidden: false },
+        { input: "5\n0", expectedOutput: "0", isHidden: false },
+        { input: "-10\n3", expectedOutput: "-3", isHidden: true },
+      ],
+      tags: ["math", "beginner"],
+    },
+    {
+      title: "Find Maximum",
+      slug: "find-maximum",
+      difficulty: "EASY" as const,
+      description: `Write a function that takes two numbers and returns the larger one.`,
+      examples: [
+        {
+          input: "a = 10, b = 20",
+          output: "20",
+          explanation: "20 is greater than 10",
+        },
+        {
+          input: "a = -5, b = -10",
+          output: "-5",
+          explanation: "-5 is greater than -10",
+        },
+      ],
+      constraints: "• -1000 <= a, b <= 1000",
+      starterCode: {
+        javascript: `function findMax(a, b) {
+  // Return the larger number
+}`,
+        python: `def find_max(a, b):
+    # Return the larger number
+    pass`,
+        java: `public int findMax(int a, int b) {
+    // Return the larger number
+}`,
+      },
+      testCases: [
+        { input: "10\n20", expectedOutput: "20", isHidden: false },
+        { input: "-5\n-10", expectedOutput: "-5", isHidden: false },
+        { input: "5\n5", expectedOutput: "5", isHidden: true },
+      ],
+      tags: ["math", "beginner", "conditionals"],
+    },
+    {
+      title: "Check Even or Odd",
+      slug: "check-even-odd",
+      difficulty: "EASY" as const,
+      description: `Write a function that checks if a given number is even or odd.
+
+Return "even" if the number is even, "odd" if it's odd.`,
+      examples: [
+        {
+          input: "n = 4",
+          output: '"even"',
+          explanation: "4 is divisible by 2, so it's even",
+        },
+        {
+          input: "n = 7",
+          output: '"odd"',
+          explanation: "7 is not divisible by 2, so it's odd",
+        },
+      ],
+      constraints: "• -1000 <= n <= 1000",
+      starterCode: {
+        javascript: `function checkEvenOdd(n) {
+  // Return "even" or "odd"
+}`,
+        python: `def check_even_odd(n):
+    # Return "even" or "odd"
+    pass`,
+        java: `public String checkEvenOdd(int n) {
+    // Return "even" or "odd"
+}`,
+      },
+      testCases: [
+        { input: "4", expectedOutput: "even", isHidden: false },
+        { input: "7", expectedOutput: "odd", isHidden: false },
+        { input: "0", expectedOutput: "even", isHidden: true },
+      ],
+      tags: ["math", "beginner", "conditionals"],
+    },
+    {
+      title: "Sum of Array",
+      slug: "sum-of-array",
+      difficulty: "EASY" as const,
+      description: `Write a function that takes an array of numbers and returns their sum.`,
+      examples: [
+        {
+          input: "nums = [1, 2, 3, 4, 5]",
+          output: "15",
+          explanation: "1 + 2 + 3 + 4 + 5 = 15",
+        },
+        {
+          input: "nums = [-1, 1]",
+          output: "0",
+          explanation: "-1 + 1 = 0",
+        },
+      ],
+      constraints: "• 1 <= nums.length <= 1000\n• -1000 <= nums[i] <= 1000",
+      starterCode: {
+        javascript: `function sumArray(nums) {
+  // Return the sum of all numbers in the array
+}`,
+        python: `def sum_array(nums):
+    # Return the sum of all numbers in the array
+    pass`,
+        java: `public int sumArray(int[] nums) {
+    // Return the sum of all numbers in the array
+}`,
+      },
+      testCases: [
+        { input: "[1,2,3,4,5]", expectedOutput: "15", isHidden: false },
+        { input: "[-1,1]", expectedOutput: "0", isHidden: false },
+        { input: "[10]", expectedOutput: "10", isHidden: true },
+      ],
+      tags: ["array", "beginner", "loops"],
+    },
+    {
+      title: "Count Array Length",
+      slug: "count-array-length",
+      difficulty: "EASY" as const,
+      description: `Write a function that returns the number of elements in an array.
+
+**Note**: Try to solve this without using built-in length functions for practice!`,
+      examples: [
+        {
+          input: "arr = [1, 2, 3]",
+          output: "3",
+          explanation: "The array has 3 elements",
+        },
+        {
+          input: "arr = []",
+          output: "0",
+          explanation: "Empty array has 0 elements",
+        },
+      ],
+      constraints: "• 0 <= arr.length <= 1000",
+      starterCode: {
+        javascript: `function countLength(arr) {
+  // Return the number of elements
+}`,
+        python: `def count_length(arr):
+    # Return the number of elements
+    pass`,
+        java: `public int countLength(int[] arr) {
+    // Return the number of elements
+}`,
+      },
+      testCases: [
+        { input: "[1,2,3]", expectedOutput: "3", isHidden: false },
+        { input: "[]", expectedOutput: "0", isHidden: false },
+        { input: "[1,1,1,1,1]", expectedOutput: "5", isHidden: true },
+      ],
+      tags: ["array", "beginner"],
+    },
+    {
+      title: "Reverse a String",
+      slug: "reverse-a-string",
+      difficulty: "EASY" as const,
+      description: `Write a function that takes a string and returns it reversed.`,
+      examples: [
+        {
+          input: 's = "hello"',
+          output: '"olleh"',
+          explanation: "The string reversed is 'olleh'",
+        },
+        {
+          input: 's = "ab"',
+          output: '"ba"',
+          explanation: "The string reversed is 'ba'",
+        },
+      ],
+      constraints: "• 1 <= s.length <= 1000",
+      starterCode: {
+        javascript: `function reverseStr(s) {
+  // Return the reversed string
+}`,
+        python: `def reverse_str(s):
+    # Return the reversed string
+    pass`,
+        java: `public String reverseStr(String s) {
+    // Return the reversed string
+}`,
+      },
+      testCases: [
+        { input: "hello", expectedOutput: "olleh", isHidden: false },
+        { input: "ab", expectedOutput: "ba", isHidden: false },
+        { input: "a", expectedOutput: "a", isHidden: true },
+      ],
+      tags: ["string", "beginner"],
+    },
+    {
+      title: "FizzBuzz",
+      slug: "fizzbuzz",
+      difficulty: "EASY" as const,
+      description: `Given an integer n, return a string based on these rules:
+- If n is divisible by 3, return "Fizz"
+- If n is divisible by 5, return "Buzz"
+- If n is divisible by both 3 and 5, return "FizzBuzz"
+- Otherwise, return the number as a string`,
+      examples: [
+        {
+          input: "n = 3",
+          output: '"Fizz"',
+          explanation: "3 is divisible by 3",
+        },
+        {
+          input: "n = 5",
+          output: '"Buzz"',
+          explanation: "5 is divisible by 5",
+        },
+        {
+          input: "n = 15",
+          output: '"FizzBuzz"',
+          explanation: "15 is divisible by both 3 and 5",
+        },
+      ],
+      constraints: "• 1 <= n <= 10000",
+      starterCode: {
+        javascript: `function fizzBuzz(n) {
+  // Return "Fizz", "Buzz", "FizzBuzz", or the number as string
+}`,
+        python: `def fizz_buzz(n):
+    # Return "Fizz", "Buzz", "FizzBuzz", or the number as string
+    pass`,
+        java: `public String fizzBuzz(int n) {
+    // Return "Fizz", "Buzz", "FizzBuzz", or the number as string
+}`,
+      },
+      testCases: [
+        { input: "3", expectedOutput: "Fizz", isHidden: false },
+        { input: "5", expectedOutput: "Buzz", isHidden: false },
+        { input: "15", expectedOutput: "FizzBuzz", isHidden: false },
+        { input: "7", expectedOutput: "7", isHidden: true },
+      ],
+      tags: ["math", "beginner", "conditionals"],
+    },
+    {
+      title: "Find Factorial",
+      slug: "find-factorial",
+      difficulty: "EASY" as const,
+      description: `Write a function that calculates the factorial of a non-negative integer n.
+
+Factorial of n (written as n!) is the product of all positive integers less than or equal to n.
+- 0! = 1
+- 5! = 5 × 4 × 3 × 2 × 1 = 120`,
+      examples: [
+        {
+          input: "n = 5",
+          output: "120",
+          explanation: "5! = 5 × 4 × 3 × 2 × 1 = 120",
+        },
+        {
+          input: "n = 0",
+          output: "1",
+          explanation: "0! = 1 by definition",
+        },
+      ],
+      constraints: "• 0 <= n <= 12",
+      starterCode: {
+        javascript: `function factorial(n) {
+  // Return n!
+}`,
+        python: `def factorial(n):
+    # Return n!
+    pass`,
+        java: `public int factorial(int n) {
+    // Return n!
+}`,
+      },
+      testCases: [
+        { input: "5", expectedOutput: "120", isHidden: false },
+        { input: "0", expectedOutput: "1", isHidden: false },
+        { input: "10", expectedOutput: "3628800", isHidden: true },
+      ],
+      tags: ["math", "beginner", "recursion"],
+    },
+    // ===== ORIGINAL PROBLEMS =====
     {
       title: "Two Sum",
       slug: "two-sum",
@@ -761,7 +1190,7 @@ You may assume that you have an infinite number of each kind of coin.`,
     {
       companyId: createdCompanies[0].id,
       companyName: "Google",
-      companyLogo: "https://logo.clearbit.com/google.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=google.com&sz=128",
       title: "Software Engineer III",
       description: `Join Google India and work on products used by billions! We're looking for talented engineers to build next-generation technologies.
 
@@ -815,7 +1244,7 @@ As a Software Engineer at Google, you'll work on projects critical to Google's n
     {
       companyId: createdCompanies[0].id,
       companyName: "Google",
-      companyLogo: "https://logo.clearbit.com/google.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=google.com&sz=128",
       title: "Machine Learning Engineer",
       description: `Be part of Google AI team in India! Work on cutting-edge ML models that power Google Search, Assistant, and more.
 
@@ -863,7 +1292,7 @@ We're looking for ML Engineers who are passionate about developing scalable mach
     {
       companyId: createdCompanies[1].id,
       companyName: "Microsoft",
-      companyLogo: "https://logo.clearbit.com/microsoft.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128",
       title: "Full Stack Developer",
       description: `Join Microsoft India Development Center and build products that empower every person and organization on the planet!
 
@@ -912,7 +1341,7 @@ Work on Azure, Microsoft 365, or other flagship products with teams across the g
     {
       companyId: createdCompanies[2].id,
       companyName: "Flipkart",
-      companyLogo: "https://logo.clearbit.com/flipkart.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=flipkart.com&sz=128",
       title: "SDE II - Backend",
       description: `Build India's largest e-commerce platform! Join Flipkart and work on systems handling millions of transactions.
 
@@ -962,7 +1391,7 @@ Flipkart is India's leading e-commerce marketplace with 400M+ registered users.
     {
       companyId: createdCompanies[3].id,
       companyName: "Razorpay",
-      companyLogo: "https://logo.clearbit.com/razorpay.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=razorpay.com&sz=128",
       title: "Senior Software Engineer - Payments",
       description: `Build the future of payments in India! Razorpay powers payments for 8M+ businesses.
 
@@ -1011,7 +1440,7 @@ Work on critical payment infrastructure handling billions of rupees in transacti
     {
       companyId: createdCompanies[4].id,
       companyName: "Zomato",
-      companyLogo: "https://logo.clearbit.com/zomato.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=zomato.com&sz=128",
       title: "Frontend Engineer",
       description: `Join Zomato and help millions discover and order food! Work on consumer-facing products.
 
@@ -1060,7 +1489,7 @@ Zomato is India's largest food delivery platform serving 800+ cities.
     {
       companyId: createdCompanies[5].id,
       companyName: "Swiggy",
-      companyLogo: "https://logo.clearbit.com/swiggy.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=swiggy.com&sz=128",
       title: "Data Engineer",
       description: `Build data infrastructure at scale! Swiggy processes millions of orders daily.
 
@@ -1109,7 +1538,7 @@ Design and maintain data pipelines that power analytics and ML models.
     {
       companyId: createdCompanies[6].id,
       companyName: "PhonePe",
-      companyLogo: "https://logo.clearbit.com/phonepe.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=phonepe.com&sz=128",
       title: "Android Developer",
       description: `Build India's most loved payments app! PhonePe has 450M+ users.
 
@@ -1157,7 +1586,7 @@ Work on the PhonePe Android app used by millions of Indians daily.
     {
       companyId: createdCompanies[8].id,
       companyName: "CRED",
-      companyLogo: "https://logo.clearbit.com/cred.club",
+      companyLogo: "https://www.google.com/s2/favicons?domain=cred.club&sz=128",
       title: "iOS Engineer",
       description: `Build premium experiences at CRED! Work on one of India's most beautiful apps.
 
@@ -1206,7 +1635,7 @@ CRED is a members-only credit card bill payment platform.
     {
       companyId: createdCompanies[10].id,
       companyName: "Meesho",
-      companyLogo: "https://logo.clearbit.com/meesho.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=meesho.com&sz=128",
       title: "SDE - Fresher",
       description: `Start your career at Meesho! India's fastest growing social commerce platform.
 
@@ -1246,7 +1675,7 @@ Join our fresher program and learn from the best engineers in the industry.
     {
       companyId: createdCompanies[11].id,
       companyName: "Zerodha",
-      companyLogo: "https://logo.clearbit.com/zerodha.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=zerodha.com&sz=128",
       title: "Backend Engineer - Trading Platform",
       description: `Build India's largest stock broker platform! Zerodha handles 15% of India's retail trading volume.
 
@@ -1294,7 +1723,7 @@ Work on low-latency trading systems processing millions of orders.
     {
       companyId: createdCompanies[12].id,
       companyName: "Groww",
-      companyLogo: "https://logo.clearbit.com/groww.in",
+      companyLogo: "https://www.google.com/s2/favicons?domain=groww.in&sz=128",
       title: "Product Engineer",
       description: `Democratize investing with Groww! India's most loved investment platform.
 
@@ -1335,7 +1764,7 @@ Groww has 40M+ users investing in stocks, mutual funds, and more.
     {
       companyId: createdCompanies[13].id,
       companyName: "Infosys",
-      companyLogo: "https://logo.clearbit.com/infosys.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=infosys.com&sz=128",
       title: "System Engineer",
       description: `Join India's leading IT services company! Work with Fortune 500 clients.
 
@@ -1375,7 +1804,7 @@ Infosys is a global leader in digital services and consulting.
     {
       companyId: createdCompanies[15].id,
       companyName: "TCS",
-      companyLogo: "https://logo.clearbit.com/tcs.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=tcs.com&sz=128",
       title: "DevOps Engineer",
       description: `Build and maintain cloud infrastructure at scale with TCS!
 
@@ -1424,7 +1853,7 @@ TCS is Asia's largest IT services company with 600K+ employees.
     {
       companyId: createdCompanies[2].id,
       companyName: "Flipkart",
-      companyLogo: "https://logo.clearbit.com/flipkart.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=flipkart.com&sz=128",
       title: "Software Engineering Intern",
       description: `Kickstart your career with Flipkart's internship program!
 
@@ -1465,7 +1894,7 @@ TCS is Asia's largest IT services company with 600K+ employees.
     {
       companyId: createdCompanies[9].id,
       companyName: "Atlassian",
-      companyLogo: "https://logo.clearbit.com/atlassian.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=atlassian.com&sz=128",
       title: "Site Reliability Engineer",
       description: `Work remotely from anywhere in India! Join Atlassian's SRE team.
 
@@ -1515,7 +1944,7 @@ Makers of Jira, Confluence, and Trello used by millions of teams.
     {
       companyId: createdCompanies[7].id,
       companyName: "Paytm",
-      companyLogo: "https://logo.clearbit.com/paytm.com",
+      companyLogo: "https://www.google.com/s2/favicons?domain=paytm.com&sz=128",
       title: "React Native Developer (Contract)",
       description: `6-month contract role to build Paytm's mobile apps!
 

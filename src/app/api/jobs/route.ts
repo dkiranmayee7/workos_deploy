@@ -38,8 +38,12 @@ export async function GET(request: NextRequest) {
       include: {
         company: {
           select: {
+            id: true,
             username: true,
             email: true,
+            companyName: true,
+            companyLogo: true,
+            companyWebsite: true,
           },
         },
       },
@@ -76,10 +80,17 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validatedData = createJobSchema.parse(body);
 
+    // Get the company's name from their profile
+    const company = await prisma.user.findUnique({
+      where: { id: user.userId },
+      select: { companyName: true, username: true },
+    });
+
     const job = await prisma.job.create({
       data: {
         ...validatedData,
         companyId: user.userId,
+        companyName: company?.companyName || company?.username || 'Company',
       },
     });
 

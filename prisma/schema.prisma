@@ -11,14 +11,21 @@ datasource db {
 
 // User model
 model User {
-  id                String   @id @default(uuid())
-  email             String   @unique
-  username          String   @unique
+  id                String      @id @default(uuid())
+  email             String      @unique
+  username          String      @unique
   password          String
-  role              Role     @default(USER)
+  role              Role        @default(STUDENT)
+  companyName       String?
+  companyLogo       String?
+  companyDescription String?    @db.Text
+  companyWebsite    String?
+  skillLevel        SkillLevel?
+  assessmentScore   Int?
+  assessmentTakenAt DateTime?
   githubUsername    String?
   githubAccessToken String?
-  createdAt         DateTime @default(now())
+  createdAt         DateTime    @default(now())
 
   submissions       Submission[]
   jobs              Job[]
@@ -28,8 +35,15 @@ model User {
   @@map("users")
 }
 
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
 enum Role {
-  USER
+  STUDENT
   COMPANY
 }
 

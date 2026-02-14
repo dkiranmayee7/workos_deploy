@@ -166,11 +166,11 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
   };
 
   const modes = [
-    { id: "match", label: "Job Match", icon: IconTarget, color: "bg-emerald-500" },
-    { id: "cover", label: "Cover Letter", icon: IconFileText, color: "bg-blue-500" },
-    { id: "interview", label: "Interview Prep", icon: IconMessageCircle, color: "bg-purple-500" },
-    { id: "salary", label: "Salary Insights", icon: IconCurrencyRupee, color: "bg-amber-500" },
-    { id: "chat", label: "AI Chat", icon: IconBrain, color: "bg-black" },
+    { id: "match", label: "Job Match", icon: IconTarget },
+    { id: "cover", label: "Cover Letter", icon: IconFileText },
+    { id: "interview", label: "Interview Prep", icon: IconMessageCircle },
+    { id: "salary", label: "Salary Insights", icon: IconCurrencyRupee },
+    { id: "chat", label: "AI Chat", icon: IconBrain },
   ];
 
   const handleModeAction = () => {
@@ -195,7 +195,7 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
       {/* Floating Button */}
       <motion.button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 h-14 w-14 bg-black text-white rounded-full shadow-lg flex items-center justify-center hover:bg-neutral-800 transition-colors z-50"
+        className="fixed bottom-6 right-6 h-14 w-14 bg-[#800020] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[#9a1a3a] transition-colors z-50"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
@@ -224,26 +224,26 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
               className="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col"
             >
               {/* Header */}
-              <div className="p-4 border-b border-neutral-200 flex items-center justify-between">
+              <div className="p-4 border-b border-gray-200 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 bg-black rounded-lg flex items-center justify-center">
+                  <div className="h-10 w-10 bg-[#800020] rounded-lg flex items-center justify-center">
                     <IconSparkles className="h-5 w-5 text-white" />
                   </div>
                   <div>
-                    <h2 className="font-semibold text-neutral-900">AI Career Assistant</h2>
-                    <p className="text-xs text-neutral-500">Powered by AI</p>
+                    <h2 className="font-semibold text-gray-900">AI Career Assistant</h2>
+                    <p className="text-xs text-gray-500">Powered by AI</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 hover:bg-neutral-100 rounded-lg transition-colors"
+                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                 >
-                  <IconX className="h-5 w-5 text-neutral-500" />
+                  <IconX className="h-5 w-5 text-gray-500" />
                 </button>
               </div>
 
               {/* Mode Selector */}
-              <div className="p-4 border-b border-neutral-100">
+              <div className="p-4 border-b border-gray-100">
                 <div className="flex gap-2 overflow-x-auto pb-2">
                   {modes.map((m) => (
                     <button
@@ -254,8 +254,8 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
                       }}
                       className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
                         mode === m.id
-                          ? `${m.color} text-white`
-                          : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+                          ? "bg-[#800020] text-white"
+                          : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                       }`}
                     >
                       <m.icon className="h-4 w-4" />
@@ -272,7 +272,7 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
                     {/* Job Selector */}
                     {(mode === "cover" || mode === "interview" || mode === "salary") && (
                       <div className="mb-4">
-                        <label className="text-sm font-medium text-neutral-700 mb-2 block">
+                        <label className="text-sm font-medium text-gray-700 mb-2 block">
                           Select a Job
                         </label>
                         <select
@@ -281,7 +281,7 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
                             const job = jobs.find((j) => j.id === e.target.value);
                             setSelectedJob(job || null);
                           }}
-                          className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#800020]/30 text-sm"
                         >
                           <option value="">Choose a job...</option>
                           {jobs.map((job) => (
@@ -333,7 +333,7 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
                     <button
                       onClick={handleModeAction}
                       disabled={loading}
-                      className="w-full py-3 bg-black text-white rounded-lg font-medium hover:bg-neutral-800 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-[#800020] text-white rounded-lg font-medium hover:bg-[#9a1a3a] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {loading ? (
                         <>
@@ -405,8 +405,8 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
                           <div
                             className={`max-w-[80%] px-4 py-2 rounded-lg ${
                               msg.role === "user"
-                                ? "bg-black text-white"
-                                : "bg-neutral-100 text-neutral-900"
+                                ? "bg-[#800020] text-white"
+                                : "bg-gray-100 text-gray-900"
                             }`}
                           >
                             <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
@@ -427,7 +427,7 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
 
               {/* Chat Input (only for chat mode) */}
               {mode === "chat" && (
-                <div className="p-4 border-t border-neutral-200">
+                <div className="p-4 border-t border-gray-200">
                   <div className="flex gap-2">
                     <input
                       type="text"
@@ -435,12 +435,12 @@ export function AIJobAssistant({ jobs, userSkills = [] }: AIJobAssistantProps) {
                       onChange={(e) => setChatInput(e.target.value)}
                       onKeyPress={(e) => e.key === "Enter" && sendChatMessage()}
                       placeholder="Ask about jobs, salaries, interviews..."
-                      className="flex-1 px-4 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-sm"
+                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#800020]/30 text-sm"
                     />
                     <button
                       onClick={sendChatMessage}
                       disabled={loading || !chatInput.trim()}
-                      className="px-4 py-2 bg-black text-white rounded-lg hover:bg-neutral-800 transition-colors disabled:opacity-50"
+                      className="px-4 py-2 bg-[#800020] text-white rounded-lg hover:bg-[#9a1a3a] transition-colors disabled:opacity-50"
                     >
                       <IconSend className="h-5 w-5" />
                     </button>

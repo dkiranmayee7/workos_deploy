@@ -8,7 +8,9 @@ export const signupSchema = z.object({
     .max(20, 'Username must be at most 20 characters')
     .regex(/^[a-zA-Z0-9_]+$/, 'Username can only contain letters, numbers, and underscores'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
-  role: z.enum(['USER', 'COMPANY']).optional().default('USER'),
+  role: z.enum(['STUDENT', 'COMPANY']).optional().default('STUDENT'),
+  companyName: z.string().optional(),
+  companyWebsite: z.string().url().optional().or(z.literal('')),
 });
 
 export const loginSchema = z.object({

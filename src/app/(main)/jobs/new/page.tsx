@@ -51,15 +51,15 @@ export default function NewJobPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-white">
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold mb-2 text-gray-900">
             Post a New Job
           </h1>
-          <p className="text-gray-600 mb-8">Find the perfect candidate for your team</p>
+          <p className="text-gray-500 mb-8">Find the perfect candidate for your team</p>
 
-          <Card>
+          <Card className="border border-gray-200 bg-white shadow-sm">
             <CardContent className="p-6">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <Input
@@ -70,11 +70,11 @@ export default function NewJobPage() {
                 />
 
                 <div>
-                  <label className="block text-sm font-medium mb-1">Description</label>
+                  <label className="block text-sm font-medium mb-1 text-gray-700">Description</label>
                   <textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg h-32"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg h-32 bg-white text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#800020]/30"
                     required
                   />
                 </div>
@@ -87,11 +87,11 @@ export default function NewJobPage() {
                 />
 
                 <div>
-                  <label className="block text-sm font-medium mb-1">Job Type</label>
+                  <label className="block text-sm font-medium mb-1 text-gray-700">Job Type</label>
                   <select
                     value={formData.type}
                     onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#800020]/30"
                   >
                     <option value="FULL_TIME">Full Time</option>
                     <option value="PART_TIME">Part Time</option>
@@ -126,7 +126,7 @@ export default function NewJobPage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600"
+                  className="w-full bg-[#800020] hover:bg-[#a91d4a] text-white"
                 >
                   {isSubmitting ? "Posting..." : "Post Job"}
                 </Button>

@@ -186,37 +186,30 @@ export default function ProblemsPage() {
   const getDifficultyStyles = (difficulty: string) => {
     switch (difficulty) {
       case "EASY":
-        return "text-emerald-400 border-emerald-400/30 bg-emerald-400/10";
+        return "text-green-700 border-green-300 bg-green-50";
       case "MEDIUM":
-        return "text-amber-400 border-amber-400/30 bg-amber-400/10";
+        return "text-yellow-700 border-yellow-300 bg-yellow-50";
       case "HARD":
-        return "text-red-400 border-red-400/30 bg-red-400/10";
+        return "text-red-700 border-red-300 bg-red-50";
       default:
-        return "text-neutral-400 border-neutral-400/30 bg-neutral-400/10";
+        return "text-gray-600 border-gray-300 bg-gray-50";
     }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="h-16 w-16 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="h-16 w-16 rounded-full border-2 border-gray-200 border-t-[#800020] animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white">
       {/* Background Effects */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl" />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-gray-100 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gray-50 rounded-full blur-3xl" />
       </div>
 
       <div className="relative container mx-auto px-4 py-8 max-w-7xl">
@@ -228,14 +221,14 @@ export default function ProblemsPage() {
         >
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-white mb-2">Problems</h1>
-              <p className="text-neutral-400">
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Problems</h1>
+              <p className="text-gray-500">
                 Master algorithms and data structures with {stats.total} challenges
               </p>
             </div>
             <button
               onClick={getRandomProblem}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-black rounded-lg font-medium hover:bg-neutral-200 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#800020] text-white rounded-lg font-medium hover:bg-[#9a1a3a] transition-colors"
             >
               <IconSparkles className="h-5 w-5" />
               Pick Random
@@ -249,24 +242,24 @@ export default function ProblemsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="rounded-xl p-5 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-5 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="h-10 w-10 bg-white rounded-lg flex items-center justify-center">
-                <IconCode className="h-5 w-5 text-black" />
+              <div className="h-10 w-10 bg-[#800020] rounded-lg flex items-center justify-center">
+                <IconCode className="h-5 w-5 text-white" />
               </div>
-              <IconTrophy className="h-5 w-5 text-neutral-600" />
+              <IconTrophy className="h-5 w-5 text-gray-300" />
             </div>
-            <div className="text-2xl font-bold text-white">
-              {stats.solved}<span className="text-lg text-neutral-500">/{stats.total}</span>
+            <div className="text-2xl font-bold text-gray-900">
+              {stats.solved}<span className="text-lg text-gray-400">/{stats.total}</span>
             </div>
-            <div className="text-neutral-400 text-sm">Total Solved</div>
-            <div className="mt-3 w-full bg-white/10 rounded-full h-1.5">
+            <div className="text-gray-500 text-sm">Total Solved</div>
+            <div className="mt-3 w-full bg-gray-200 rounded-full h-1.5">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: stats.total > 0 ? `${(stats.solved / stats.total) * 100}%` : "0%" }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="h-full bg-white rounded-full"
+                className="h-full bg-[#800020] rounded-full"
               />
             </div>
           </motion.div>
@@ -275,23 +268,23 @@ export default function ProblemsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
-            className="rounded-xl p-5 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-5 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="h-10 w-10 bg-emerald-500 rounded-lg flex items-center justify-center">
-                <IconCheck className="h-5 w-5 text-white" />
+              <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center">
+                <IconCheck className="h-5 w-5 text-green-600" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-white">
-              {stats.easySolved}<span className="text-lg text-neutral-500">/{stats.easy}</span>
+            <div className="text-2xl font-bold text-gray-900">
+              {stats.easySolved}<span className="text-lg text-gray-400">/{stats.easy}</span>
             </div>
-            <div className="text-neutral-400 text-sm">Easy</div>
-            <div className="mt-3 w-full bg-white/10 rounded-full h-1.5">
+            <div className="text-gray-500 text-sm">Easy</div>
+            <div className="mt-3 w-full bg-gray-200 rounded-full h-1.5">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: stats.easy > 0 ? `${(stats.easySolved / stats.easy) * 100}%` : "0%" }}
                 transition={{ duration: 0.8, delay: 0.35 }}
-                className="h-full bg-emerald-500 rounded-full"
+                className="h-full bg-green-500 rounded-full"
               />
             </div>
           </motion.div>
@@ -300,23 +293,23 @@ export default function ProblemsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="rounded-xl p-5 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-5 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="h-10 w-10 bg-amber-500 rounded-lg flex items-center justify-center">
-                <IconFlame className="h-5 w-5 text-white" />
+              <div className="h-10 w-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                <IconFlame className="h-5 w-5 text-yellow-600" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-white">
-              {stats.mediumSolved}<span className="text-lg text-neutral-500">/{stats.medium}</span>
+            <div className="text-2xl font-bold text-gray-900">
+              {stats.mediumSolved}<span className="text-lg text-gray-400">/{stats.medium}</span>
             </div>
-            <div className="text-neutral-400 text-sm">Medium</div>
-            <div className="mt-3 w-full bg-white/10 rounded-full h-1.5">
+            <div className="text-gray-500 text-sm">Medium</div>
+            <div className="mt-3 w-full bg-gray-200 rounded-full h-1.5">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: stats.medium > 0 ? `${(stats.mediumSolved / stats.medium) * 100}%` : "0%" }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="h-full bg-amber-500 rounded-full"
+                className="h-full bg-yellow-500 rounded-full"
               />
             </div>
           </motion.div>
@@ -325,18 +318,18 @@ export default function ProblemsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
-            className="rounded-xl p-5 border border-white/10 bg-white/5 backdrop-blur-sm"
+            className="rounded-xl p-5 border border-gray-200 bg-white shadow-sm"
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="h-10 w-10 bg-red-500 rounded-lg flex items-center justify-center">
-                <IconTarget className="h-5 w-5 text-white" />
+              <div className="h-10 w-10 bg-red-100 rounded-lg flex items-center justify-center">
+                <IconTarget className="h-5 w-5 text-red-600" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-white">
-              {stats.hardSolved}<span className="text-lg text-neutral-500">/{stats.hard}</span>
+            <div className="text-2xl font-bold text-gray-900">
+              {stats.hardSolved}<span className="text-lg text-gray-400">/{stats.hard}</span>
             </div>
-            <div className="text-neutral-400 text-sm">Hard</div>
-            <div className="mt-3 w-full bg-white/10 rounded-full h-1.5">
+            <div className="text-gray-500 text-sm">Hard</div>
+            <div className="mt-3 w-full bg-gray-200 rounded-full h-1.5">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: stats.hard > 0 ? `${(stats.hardSolved / stats.hard) * 100}%` : "0%" }}
@@ -354,16 +347,16 @@ export default function ProblemsPage() {
           transition={{ delay: 0.3 }}
           className="mb-6"
         >
-          <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
+          <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
             <div className="p-4 flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
-                <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-neutral-500" />
+                <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                 <input
                   type="text"
                   placeholder="Search by title or tag..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-white/30 transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-300 focus:ring-2 focus:ring-[#800020]/20 transition-all"
                 />
               </div>
 
@@ -372,8 +365,8 @@ export default function ProblemsPage() {
                   onClick={() => setDifficultyFilter(null)}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     difficultyFilter === null
-                      ? "bg-white text-black"
-                      : "bg-white/10 text-neutral-400 hover:bg-white/20"
+                      ? "bg-[#800020] text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
                   All
@@ -382,8 +375,8 @@ export default function ProblemsPage() {
                   onClick={() => setDifficultyFilter(difficultyFilter === "EASY" ? null : "EASY")}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     difficultyFilter === "EASY"
-                      ? "bg-emerald-500 text-white"
-                      : "bg-white/10 text-neutral-400 hover:bg-emerald-500/20 hover:text-emerald-400"
+                      ? "bg-green-500 text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-green-100"
                   }`}
                 >
                   Easy
@@ -392,8 +385,8 @@ export default function ProblemsPage() {
                   onClick={() => setDifficultyFilter(difficultyFilter === "MEDIUM" ? null : "MEDIUM")}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     difficultyFilter === "MEDIUM"
-                      ? "bg-amber-500 text-white"
-                      : "bg-white/10 text-neutral-400 hover:bg-amber-500/20 hover:text-amber-400"
+                      ? "bg-yellow-500 text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-yellow-100"
                   }`}
                 >
                   Medium
@@ -403,7 +396,7 @@ export default function ProblemsPage() {
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all ${
                     difficultyFilter === "HARD"
                       ? "bg-red-500 text-white"
-                      : "bg-white/10 text-neutral-400 hover:bg-red-500/20 hover:text-red-400"
+                      : "bg-gray-100 text-gray-600 hover:bg-red-100"
                   }`}
                 >
                   Hard
@@ -412,8 +405,8 @@ export default function ProblemsPage() {
                   onClick={() => setShowFilters(!showFilters)}
                   className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all flex items-center gap-2 ${
                     showFilters || hasActiveFilters
-                      ? "bg-white text-black"
-                      : "bg-white/10 text-neutral-400 hover:bg-white/20"
+                      ? "bg-[#800020] text-white"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
                   <IconFilter className="h-4 w-4" />
@@ -431,10 +424,10 @@ export default function ProblemsPage() {
                   transition={{ duration: 0.2 }}
                   className="overflow-hidden"
                 >
-                  <div className="p-4 border-t border-white/10 bg-white/5">
+                  <div className="p-4 border-t border-gray-200 bg-gray-50">
                     <div className="flex flex-col md:flex-row gap-6">
                       <div>
-                        <label className="text-sm font-medium text-neutral-400 mb-2 block">Status</label>
+                        <label className="text-sm font-medium text-gray-500 mb-2 block">Status</label>
                         <div className="flex gap-2">
                           {["all", "solved", "unsolved"].map((status) => (
                             <button
@@ -442,8 +435,8 @@ export default function ProblemsPage() {
                               onClick={() => setStatusFilter(status as any)}
                               className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
                                 statusFilter === status
-                                  ? "bg-white text-black"
-                                  : "bg-white/10 text-neutral-400 border border-white/10 hover:bg-white/20"
+                                  ? "bg-[#800020] text-white"
+                                  : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"
                               }`}
                             >
                               {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -453,12 +446,12 @@ export default function ProblemsPage() {
                       </div>
 
                       <div>
-                        <label className="text-sm font-medium text-neutral-400 mb-2 block">Sort By</label>
+                        <label className="text-sm font-medium text-gray-500 mb-2 block">Sort By</label>
                         <div className="flex gap-2">
                           <select
                             value={sortField}
                             onChange={(e) => setSortField(e.target.value as SortField)}
-                            className="px-3 py-1.5 rounded-md text-sm font-medium bg-white/10 text-white border border-white/10 focus:outline-none focus:border-white/30"
+                            className="px-3 py-1.5 rounded-md text-sm font-medium bg-white text-gray-700 border border-gray-200 focus:outline-none focus:border-gray-300"
                           >
                             <option value="title">Title</option>
                             <option value="difficulty">Difficulty</option>
@@ -466,7 +459,7 @@ export default function ProblemsPage() {
                           </select>
                           <button
                             onClick={() => setSortDirection(sortDirection === "asc" ? "desc" : "asc")}
-                            className="px-3 py-1.5 rounded-md bg-white/10 text-neutral-400 border border-white/10 hover:bg-white/20"
+                            className="px-3 py-1.5 rounded-md bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"
                           >
                             {sortDirection === "asc" ? (
                               <IconSortAscending className="h-4 w-4" />
@@ -482,7 +475,7 @@ export default function ProblemsPage() {
                           <label className="text-sm font-medium text-transparent mb-2 block">Clear</label>
                           <button
                             onClick={clearFilters}
-                            className="px-3 py-1.5 rounded-md text-sm font-medium bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500/30 flex items-center gap-1"
+                            className="px-3 py-1.5 rounded-md text-sm font-medium bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 flex items-center gap-1"
                           >
                             <IconX className="h-4 w-4" />
                             Clear All
@@ -492,7 +485,7 @@ export default function ProblemsPage() {
                     </div>
 
                     <div className="mt-4">
-                      <label className="text-sm font-medium text-neutral-400 mb-2 block">Tags</label>
+                      <label className="text-sm font-medium text-gray-500 mb-2 block">Tags</label>
                       <div className="flex flex-wrap gap-2">
                         {allTags.map((tag) => (
                           <button
@@ -500,8 +493,8 @@ export default function ProblemsPage() {
                             onClick={() => toggleTag(tag)}
                             className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
                               selectedTags.includes(tag)
-                                ? "bg-white text-black"
-                                : "bg-white/10 text-neutral-400 border border-white/10 hover:bg-white/20"
+                                ? "bg-[#800020] text-white"
+                                : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-100"
                             }`}
                           >
                             {tag}
@@ -523,13 +516,13 @@ export default function ProblemsPage() {
           transition={{ delay: 0.35 }}
           className="flex items-center justify-between mb-4"
         >
-          <p className="text-sm text-neutral-500">
-            Showing <span className="font-medium text-white">{filteredProblems.length}</span> of{" "}
-            <span className="font-medium text-white">{problems.length}</span> problems
+          <p className="text-sm text-gray-500">
+            Showing <span className="font-medium text-gray-900">{filteredProblems.length}</span> of{" "}
+            <span className="font-medium text-gray-900">{problems.length}</span> problems
           </p>
           <button
             onClick={fetchProblems}
-            className="text-sm text-neutral-500 hover:text-white flex items-center gap-1"
+            className="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1"
           >
             <IconRefresh className="h-4 w-4" />
             Refresh
@@ -542,9 +535,9 @@ export default function ProblemsPage() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
+          <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
             {/* Table Header */}
-            <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-white/5 border-b border-white/10 text-xs font-medium text-neutral-500 uppercase tracking-wider">
+            <div className="grid grid-cols-12 gap-4 px-6 py-3 bg-gray-50 border-b border-gray-200 text-xs font-medium text-gray-500 uppercase tracking-wider">
               <div className="col-span-1">Status</div>
               <div className="col-span-6">Problem</div>
               <div className="col-span-2">Difficulty</div>
@@ -553,7 +546,7 @@ export default function ProblemsPage() {
             </div>
 
             {/* Problems */}
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-gray-100">
               {filteredProblems.map((problem, index) => {
                 const isBookmarked = bookmarkedIds.has(problem.id);
 
@@ -563,22 +556,22 @@ export default function ProblemsPage() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(index * 0.03, 0.5) }}
-                    className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-white/5 transition-colors group"
+                    className="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-gray-50 transition-colors group"
                   >
                     <div className="col-span-1">
                       {problem.solved ? (
-                        <div className="h-6 w-6 bg-emerald-500 rounded-full flex items-center justify-center">
+                        <div className="h-6 w-6 bg-green-500 rounded-full flex items-center justify-center">
                           <IconCheck className="h-4 w-4 text-white" />
                         </div>
                       ) : (
-                        <div className="h-6 w-6 border-2 border-neutral-600 rounded-full group-hover:border-neutral-500 transition-colors"></div>
+                        <div className="h-6 w-6 border-2 border-gray-300 rounded-full group-hover:border-gray-400 transition-colors"></div>
                       )}
                     </div>
 
                     <div className="col-span-6">
                       <Link
                         href={`/problems/${problem.id}`}
-                        className="text-white font-medium hover:text-neutral-300 transition-colors flex items-center gap-2"
+                        className="text-gray-900 font-medium hover:text-[#800020] transition-colors flex items-center gap-2"
                       >
                         {problem.title}
                         <IconArrowRight className="h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
@@ -591,13 +584,13 @@ export default function ProblemsPage() {
                               e.preventDefault();
                               toggleTag(tag);
                             }}
-                            className="px-2 py-0.5 bg-white/10 text-neutral-400 text-xs rounded-md cursor-pointer hover:bg-white/20 transition-colors"
+                            className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-md cursor-pointer hover:bg-gray-200 transition-colors"
                           >
                             {tag}
                           </span>
                         ))}
                         {problem.tags.length > 3 && (
-                          <span className="px-2 py-0.5 text-neutral-500 text-xs">
+                          <span className="px-2 py-0.5 text-gray-400 text-xs">
                             +{problem.tags.length - 3}
                           </span>
                         )}
@@ -612,13 +605,13 @@ export default function ProblemsPage() {
 
                     <div className="col-span-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-16 bg-white/10 rounded-full h-1.5">
+                        <div className="w-16 bg-gray-200 rounded-full h-1.5">
                           <div
-                            className="h-full bg-white/50 rounded-full"
+                            className="h-full bg-gray-500 rounded-full"
                             style={{ width: `${problem.acceptanceRate}%` }}
                           />
                         </div>
-                        <span className="text-sm text-neutral-400 font-medium">
+                        <span className="text-sm text-gray-600 font-medium">
                           {problem.acceptanceRate}%
                         </span>
                       </div>
@@ -632,8 +625,8 @@ export default function ProblemsPage() {
                         }}
                         className={`p-1.5 rounded-lg transition-all ${
                           isBookmarked
-                            ? "text-amber-400 bg-amber-400/20"
-                            : "text-neutral-600 hover:text-neutral-400 hover:bg-white/10"
+                            ? "text-[#800020] bg-red-50"
+                            : "text-gray-400 hover:text-gray-600 hover:bg-gray-100"
                         }`}
                       >
                         {isBookmarked ? (
@@ -651,14 +644,14 @@ export default function ProblemsPage() {
             {/* Empty State */}
             {filteredProblems.length === 0 && (
               <div className="px-6 py-16 text-center">
-                <div className="h-16 w-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <IconBrain className="h-8 w-8 text-neutral-500" />
+                <div className="h-16 w-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <IconBrain className="h-8 w-8 text-gray-400" />
                 </div>
-                <h3 className="text-lg font-medium text-white mb-1">No problems found</h3>
-                <p className="text-neutral-500 mb-4">Try adjusting your filters or search terms</p>
+                <h3 className="text-lg font-medium text-gray-900 mb-1">No problems found</h3>
+                <p className="text-gray-500 mb-4">Try adjusting your filters or search terms</p>
                 <button
                   onClick={clearFilters}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-white text-black rounded-lg font-medium hover:bg-neutral-200 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#800020] text-white rounded-lg font-medium hover:bg-[#9a1a3a] transition-colors"
                 >
                   <IconRefresh className="h-4 w-4" />
                   Reset Filters
@@ -675,8 +668,8 @@ export default function ProblemsPage() {
           transition={{ delay: 0.6 }}
           className="mt-6 text-center"
         >
-          <p className="text-xs text-neutral-600">
-            Press <kbd className="px-1.5 py-0.5 bg-white/10 rounded text-neutral-400 font-mono">/</kbd> to focus search
+          <p className="text-xs text-gray-400">
+            Press <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-gray-600 font-mono">/</kbd> to focus search
           </p>
         </motion.div>
       </div>

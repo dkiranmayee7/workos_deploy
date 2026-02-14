@@ -81,43 +81,43 @@ export function AIInsights({ solvedProblems, totalProblems }: AIInsightsProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
-        className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 text-white"
+        className="rounded-xl border border-gray-200 bg-white shadow-sm p-6"
       >
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <IconTarget className="h-5 w-5 text-amber-400" />
-            <h3 className="font-semibold">Daily Challenge</h3>
+            <IconTarget className="h-5 w-5 text-[#800020]" />
+            <h3 className="font-semibold text-gray-900">Daily Challenge</h3>
           </div>
           <button
             onClick={fetchDailyChallenge}
             disabled={loadingDaily}
-            className="p-1.5 hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50"
+            className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
           >
-            <IconRefresh className={`h-4 w-4 ${loadingDaily ? "animate-spin" : ""}`} />
+            <IconRefresh className={`h-4 w-4 text-gray-500 ${loadingDaily ? "animate-spin" : ""}`} />
           </button>
         </div>
 
         {loadingDaily ? (
           <div className="flex items-center justify-center py-4">
-            <IconLoader2 className="h-6 w-6 animate-spin text-neutral-400" />
+            <IconLoader2 className="h-6 w-6 animate-spin text-gray-400" />
           </div>
         ) : dailyChallenge ? (
           <div>
-            <p className="text-neutral-300 text-sm mb-3">{dailyChallenge.suggestion}</p>
+            <p className="text-gray-600 text-sm mb-3">{dailyChallenge.suggestion}</p>
             {dailyChallenge.problem && (
               <Link href={`/problems/${dailyChallenge.problemId}`}>
-                <button className="w-full flex items-center justify-between px-4 py-2.5 bg-white/10 hover:bg-white/20 rounded-lg transition-colors">
+                <button className="w-full flex items-center justify-between px-4 py-2.5 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
                   <div className="text-left">
-                    <div className="font-medium text-sm">{dailyChallenge.problem.title}</div>
-                    <div className="text-xs text-neutral-400">{dailyChallenge.problem.difficulty}</div>
+                    <div className="font-medium text-sm text-gray-900">{dailyChallenge.problem.title}</div>
+                    <div className="text-xs text-gray-500">{dailyChallenge.problem.difficulty}</div>
                   </div>
-                  <IconArrowRight className="h-4 w-4" />
+                  <IconArrowRight className="h-4 w-4 text-gray-400" />
                 </button>
               </Link>
             )}
           </div>
         ) : (
-          <p className="text-neutral-400 text-sm">No challenge available</p>
+          <p className="text-gray-500 text-sm">No challenge available</p>
         )}
       </motion.div>
 
@@ -126,17 +126,17 @@ export function AIInsights({ solvedProblems, totalProblems }: AIInsightsProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6 }}
-        className="rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden"
+        className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden"
       >
-        <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <IconSparkles className="h-5 w-5 text-white" />
-            <h3 className="font-semibold text-white">AI Insights</h3>
+            <IconSparkles className="h-5 w-5 text-[#800020]" />
+            <h3 className="font-semibold text-gray-900">AI Insights</h3>
           </div>
           <button
             onClick={fetchRecommendations}
             disabled={loadingRec}
-            className="px-3 py-1.5 text-xs font-medium bg-white text-black rounded-lg hover:bg-neutral-200 transition-colors disabled:opacity-50 flex items-center gap-1.5"
+            className="px-3 py-1.5 text-xs font-medium bg-[#800020] text-white rounded-lg hover:bg-[#9a1a3a] transition-colors disabled:opacity-50 flex items-center gap-1.5"
           >
             {loadingRec ? (
               <>
@@ -155,16 +155,16 @@ export function AIInsights({ solvedProblems, totalProblems }: AIInsightsProps) {
         <div className="p-6">
           {loadingRec ? (
             <div className="flex items-center justify-center py-8">
-              <IconLoader2 className="h-8 w-8 animate-spin text-neutral-500" />
+              <IconLoader2 className="h-8 w-8 animate-spin text-gray-400" />
             </div>
           ) : recommendations ? (
-            <div className="prose prose-sm max-w-none prose-invert">
+            <div className="prose prose-sm max-w-none prose-neutral">
               <ReactMarkdown>{recommendations}</ReactMarkdown>
             </div>
           ) : (
             <div className="text-center py-8">
-              <IconSparkles className="h-10 w-10 mx-auto mb-3 text-neutral-600" />
-              <p className="text-neutral-500 text-sm">
+              <IconSparkles className="h-10 w-10 mx-auto mb-3 text-gray-300" />
+              <p className="text-gray-500 text-sm">
                 Click &quot;Get Insights&quot; for personalized recommendations
               </p>
             </div>

@@ -9,6 +9,19 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
+  /* Maroon Color Palette */
+  --color-maroon-50: #fdf2f4;
+  --color-maroon-100: #fce7eb;
+  --color-maroon-200: #f9d0d9;
+  --color-maroon-300: #f4a9ba;
+  --color-maroon-400: #ec7694;
+  --color-maroon-500: #e04872;
+  --color-maroon-600: #c9265a;
+  --color-maroon-700: #a91d4a;
+  --color-maroon-800: #8b1a3f;
+  --color-maroon-900: #781b3a;
+  --color-maroon-950: #800020;
+
   --shadow-derek:
     0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06),
     0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06),

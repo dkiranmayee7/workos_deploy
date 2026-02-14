@@ -74,16 +74,16 @@ export function ResizablePanel({
       <div
         onMouseDown={handleMouseDown}
         className={`w-1 h-full cursor-col-resize flex-shrink-0 group relative ${
-          isDragging ? "bg-black" : "bg-neutral-200 hover:bg-neutral-300"
+          isDragging ? "bg-[#800020]" : "bg-gray-200 hover:bg-gray-300"
         } transition-colors`}
       >
         {/* Drag Handle Indicator */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-8 flex items-center justify-center">
-          <div className={`w-1 h-8 rounded-full ${isDragging ? "bg-black" : "bg-neutral-300 group-hover:bg-neutral-400"} transition-colors`}>
+          <div className={`w-1 h-8 rounded-full ${isDragging ? "bg-[#800020]" : "bg-gray-300 group-hover:bg-gray-400"} transition-colors`}>
             <div className="w-full h-full flex flex-col items-center justify-center gap-1 py-2">
-              <div className="w-0.5 h-0.5 bg-neutral-500 rounded-full"></div>
-              <div className="w-0.5 h-0.5 bg-neutral-500 rounded-full"></div>
-              <div className="w-0.5 h-0.5 bg-neutral-500 rounded-full"></div>
+              <div className="w-0.5 h-0.5 bg-gray-500 rounded-full"></div>
+              <div className="w-0.5 h-0.5 bg-gray-500 rounded-full"></div>
+              <div className="w-0.5 h-0.5 bg-gray-500 rounded-full"></div>
             </div>
           </div>
         </div>

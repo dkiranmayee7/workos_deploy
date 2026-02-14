@@ -7,14 +7,19 @@ import {
   IconBrandGithub,
   IconBrandGoogle,
   IconCode,
+  IconUser,
+  IconBuilding,
 } from "@tabler/icons-react";
 import { AuthInput } from "@/components/ui/AuthInput";
 import toast from "react-hot-toast";
 import Link from "next/link";
 
+type LoginAs = "STUDENT" | "COMPANY";
+
 export function LoginForm() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [loginAs, setLoginAs] = useState<LoginAs>("STUDENT");
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -55,15 +60,85 @@ export function LoginForm() {
       transition={{ duration: 0.5 }}
       className="w-full min-w-[500px] max-w-lg mx-auto"
     >
-      <div className="rounded-2xl p-8 border border-white/10 bg-white/5 backdrop-blur-sm">
+      <div className="rounded-2xl p-8 border border-gray-200 bg-white shadow-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="h-12 w-12 bg-white rounded-xl flex items-center justify-center mb-4">
-            <IconCode className="h-6 w-6 text-black" />
+          <div className="h-12 w-12 bg-[#800020] rounded-xl flex items-center justify-center mb-4">
+            <IconCode className="h-6 w-6 text-white" />
           </div>
-          <h2 className="text-2xl font-bold text-white">workos</h2>
-          <p className="text-neutral-400 text-sm mt-2 text-center max-w-sm">
-            Sign in to continue practicing
+          <h2 className="text-2xl font-bold text-[#800020]">workos</h2>
+          <p className="text-gray-500 text-sm mt-2 text-center max-w-sm">
+            Sign in to continue
           </p>
+        </div>
+
+        {/* Login As Toggle */}
+        <div className="mb-6">
+          <label className="block text-sm font-medium text-gray-700 mb-3">
+            Sign in as
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setLoginAs("STUDENT")}
+              className={`relative flex items-center justify-center gap-2 p-3 rounded-xl border-2 transition-all ${
+                loginAs === "STUDENT"
+                  ? "border-[#800020] bg-[#800020]/5"
+                  : "border-gray-200 hover:border-gray-300 bg-white"
+              }`}
+            >
+              <div
+                className={`h-8 w-8 rounded-full flex items-center justify-center ${
+                  loginAs === "STUDENT" ? "bg-[#800020]" : "bg-gray-100"
+                }`}
+              >
+                <IconUser
+                  className={`h-4 w-4 ${loginAs === "STUDENT" ? "text-white" : "text-gray-500"}`}
+                />
+              </div>
+              <span
+                className={`font-medium ${loginAs === "STUDENT" ? "text-[#800020]" : "text-gray-700"}`}
+              >
+                Student
+              </span>
+              {loginAs === "STUDENT" && (
+                <motion.div
+                  layoutId="loginAsIndicator"
+                  className="absolute top-2 right-2 h-2.5 w-2.5 bg-[#800020] rounded-full"
+                />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLoginAs("COMPANY")}
+              className={`relative flex items-center justify-center gap-2 p-3 rounded-xl border-2 transition-all ${
+                loginAs === "COMPANY"
+                  ? "border-[#800020] bg-[#800020]/5"
+                  : "border-gray-200 hover:border-gray-300 bg-white"
+              }`}
+            >
+              <div
+                className={`h-8 w-8 rounded-full flex items-center justify-center ${
+                  loginAs === "COMPANY" ? "bg-[#800020]" : "bg-gray-100"
+                }`}
+              >
+                <IconBuilding
+                  className={`h-4 w-4 ${loginAs === "COMPANY" ? "text-white" : "text-gray-500"}`}
+                />
+              </div>
+              <span
+                className={`font-medium ${loginAs === "COMPANY" ? "text-[#800020]" : "text-gray-700"}`}
+              >
+                Company
+              </span>
+              {loginAs === "COMPANY" && (
+                <motion.div
+                  layoutId="loginAsIndicator"
+                  className="absolute top-2 right-2 h-2.5 w-2.5 bg-[#800020] rounded-full"
+                />
+              )}
+            </button>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -92,7 +167,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="relative group/btn bg-white w-full text-black rounded-lg h-11 font-medium hover:bg-neutral-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="relative group/btn bg-[#800020] w-full text-white rounded-lg h-11 font-medium hover:bg-[#9a1a3a] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <span className="flex items-center justify-center">
@@ -101,7 +176,8 @@ export function LoginForm() {
               </span>
             ) : (
               <>
-                Sign in &rarr;
+                Sign in as {loginAs === "COMPANY" ? "Company" : "Student"}{" "}
+                &rarr;
                 <BottomGradient />
               </>
             )}
@@ -110,19 +186,19 @@ export function LoginForm() {
 
         <div className="relative my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-white/10"></div>
+            <div className="w-full border-t border-gray-200"></div>
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="bg-transparent px-2 text-neutral-500">or</span>
+            <span className="bg-white px-2 text-gray-400">or</span>
           </div>
         </div>
 
         <div className="mt-6 text-center">
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-gray-500">
             Don&apos;t have an account?{" "}
             <Link
               href="/signup"
-              className="font-medium text-white hover:underline transition-colors"
+              className="font-medium text-[#800020] hover:underline transition-colors"
             >
               Sign up
             </Link>
@@ -136,8 +212,8 @@ export function LoginForm() {
 const BottomGradient = () => {
   return (
     <>
-      <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-      <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+      <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-[#800020]/50 to-transparent" />
+      <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent via-[#800020]/50 to-transparent" />
     </>
   );
 };

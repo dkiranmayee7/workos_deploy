@@ -11,8 +11,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "CodeMaster - Master Coding, Land Your Dream Job",
-  description: "Practice DSA problems, showcase GitHub projects, and connect with top companies",
+  title: "WorkOS - Master Coding, Land Your Dream Job",
+  description:
+    "Practice DSA problems, showcase GitHub projects, and connect with top companies",
 };
 
 export default async function RootLayout({
@@ -25,28 +26,28 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans antialiased`}>
-        <Navbar user={user} />
+        {/*<Navbar user={user} />*/}
         {children}
         <Toaster
           position="top-right"
           toastOptions={{
             duration: 3000,
             style: {
-              background: '#363636',
-              color: '#fff',
+              background: "#363636",
+              color: "#fff",
             },
             success: {
               duration: 3000,
               iconTheme: {
-                primary: '#10b981',
-                secondary: '#fff',
+                primary: "#10b981",
+                secondary: "#fff",
               },
             },
             error: {
               duration: 4000,
               iconTheme: {
-                primary: '#ef4444',
-                secondary: '#fff',
+                primary: "#ef4444",
+                secondary: "#fff",
               },
             },
           }}

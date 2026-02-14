@@ -69,46 +69,39 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="h-16 w-16 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="h-16 w-16 rounded-full border-2 border-gray-200 border-t-[#800020] animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white">
       {/* Background Effects */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl" />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-gray-100 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gray-50 rounded-full blur-3xl" />
       </div>
 
       <div className="relative container mx-auto px-4 py-8 max-w-4xl">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-3xl font-bold text-white mb-2">Settings</h1>
-          <p className="text-neutral-400 mb-8">Manage your account and integrations</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Settings</h1>
+          <p className="text-gray-500 mb-8">Manage your account and integrations</p>
 
           {/* GitHub Integration */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden mb-6">
-            <div className="px-6 py-4 border-b border-white/10 flex items-center gap-3">
-              <IconBrandGithub className="h-6 w-6 text-white" />
-              <h2 className="text-xl font-semibold text-white">GitHub Integration</h2>
+          <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden mb-6">
+            <div className="px-6 py-4 border-b border-gray-200 flex items-center gap-3">
+              <IconBrandGithub className="h-6 w-6 text-gray-700" />
+              <h2 className="text-xl font-semibold text-gray-900">GitHub Integration</h2>
             </div>
             <div className="p-6">
               <div className="flex items-center justify-between">
                 <div className="flex-1">
-                  <p className="text-neutral-300 mb-2">
+                  <p className="text-gray-600 mb-2">
                     Connect your GitHub account to display your repositories on your profile
                   </p>
                   {user?.githubUsername && (
-                    <div className="flex items-center gap-2 text-emerald-400 mt-2">
+                    <div className="flex items-center gap-2 text-green-600 mt-2">
                       <IconCheck className="h-5 w-5" />
                       <span>Connected as @{user.githubUsername}</span>
                     </div>
@@ -119,7 +112,7 @@ export default function SettingsPage() {
                     <button
                       onClick={handleSyncRepos}
                       disabled={syncing}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 text-white rounded-lg font-medium border border-white/10 hover:bg-white/20 transition-colors disabled:opacity-50"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg font-medium border border-gray-200 hover:bg-gray-200 transition-colors disabled:opacity-50"
                     >
                       {syncing ? (
                         <>
@@ -136,7 +129,7 @@ export default function SettingsPage() {
                   ) : (
                     <button
                       onClick={handleConnectGitHub}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-black rounded-lg font-medium hover:bg-neutral-200 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#800020] text-white rounded-lg font-medium hover:bg-[#9a1a3a] transition-colors"
                     >
                       <IconBrandGithub className="h-4 w-4" />
                       Connect GitHub
@@ -146,19 +139,19 @@ export default function SettingsPage() {
               </div>
 
               {user?.githubUsername && (
-                <div className="mt-6 p-4 rounded-xl bg-white/5 border border-white/10">
-                  <h3 className="font-medium text-white mb-2">Connected Features:</h3>
-                  <ul className="space-y-1 text-sm text-neutral-400">
+                <div className="mt-6 p-4 rounded-xl bg-gray-50 border border-gray-200">
+                  <h3 className="font-medium text-gray-900 mb-2">Connected Features:</h3>
+                  <ul className="space-y-1 text-sm text-gray-600">
                     <li className="flex items-center gap-2">
-                      <IconCheck className="h-4 w-4 text-emerald-400" />
+                      <IconCheck className="h-4 w-4 text-green-500" />
                       Your repositories are displayed on your profile
                     </li>
                     <li className="flex items-center gap-2">
-                      <IconCheck className="h-4 w-4 text-emerald-400" />
+                      <IconCheck className="h-4 w-4 text-green-500" />
                       Automatic sync of public repositories
                     </li>
                     <li className="flex items-center gap-2">
-                      <IconCheck className="h-4 w-4 text-emerald-400" />
+                      <IconCheck className="h-4 w-4 text-green-500" />
                       Repository stats (stars, forks, language)
                     </li>
                   </ul>
@@ -168,36 +161,36 @@ export default function SettingsPage() {
           </div>
 
           {/* Account Information */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm overflow-hidden">
-            <div className="px-6 py-4 border-b border-white/10">
-              <h2 className="text-xl font-semibold text-white">Account Information</h2>
+          <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+            <div className="px-6 py-4 border-b border-gray-200">
+              <h2 className="text-xl font-semibold text-gray-900">Account Information</h2>
             </div>
             <div className="p-6 space-y-6">
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                <div className="h-10 w-10 bg-white/10 rounded-lg flex items-center justify-center">
-                  <IconUser className="h-5 w-5 text-neutral-400" />
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <div className="h-10 w-10 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <IconUser className="h-5 w-5 text-gray-500" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-neutral-500">Username</label>
-                  <p className="text-lg font-medium text-white">{user?.username || "Not available"}</p>
+                  <label className="text-sm font-medium text-gray-500">Username</label>
+                  <p className="text-lg font-medium text-gray-900">{user?.username || "Not available"}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                <div className="h-10 w-10 bg-white/10 rounded-lg flex items-center justify-center">
-                  <IconMail className="h-5 w-5 text-neutral-400" />
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <div className="h-10 w-10 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <IconMail className="h-5 w-5 text-gray-500" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-neutral-500">Email</label>
-                  <p className="text-lg font-medium text-white">{user?.email || "Not available"}</p>
+                  <label className="text-sm font-medium text-gray-500">Email</label>
+                  <p className="text-lg font-medium text-gray-900">{user?.email || "Not available"}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
-                <div className="h-10 w-10 bg-white/10 rounded-lg flex items-center justify-center">
-                  <IconBriefcase className="h-5 w-5 text-neutral-400" />
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <div className="h-10 w-10 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <IconBriefcase className="h-5 w-5 text-gray-500" />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-neutral-500">Account Type</label>
-                  <p className="text-lg font-medium text-white">
+                  <label className="text-sm font-medium text-gray-500">Account Type</label>
+                  <p className="text-lg font-medium text-gray-900">
                     {user?.role === "COMPANY" ? "Company" : "Developer"}
                   </p>
                 </div>
