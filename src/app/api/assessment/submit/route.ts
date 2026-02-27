@@ -6,9 +6,10 @@ import { geminiModel } from '@/lib/ai/gemini';
 type SkillLevel = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' | 'EXPERT';
 
 function calculateSkillLevel(score: number): SkillLevel {
-  if (score >= 100) return 'EXPERT';
-  if (score >= 75) return 'ADVANCED';
-  if (score >= 50) return 'INTERMEDIATE';
+  // Max score is 135 (5 easy × 10 + 3 medium × 15 + 2 hard × 20)
+  if (score >= 108) return 'EXPERT';      // 80%+
+  if (score >= 81) return 'ADVANCED';     // 60%+
+  if (score >= 54) return 'INTERMEDIATE'; // 40%+
   return 'BEGINNER';
 }
 
@@ -26,7 +27,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { score, answers } = body;
 
-    if (typeof score !== 'number' || score < 0 || score > 125) {
+    if (typeof score !== 'number' || score < 0 || score > 135) {
       return NextResponse.json(
         { error: 'Invalid score' },
         { status: 400 }
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
     // Generate AI feedback (optional, non-blocking)
     let aiFeedback = null;
     try {
-      const prompt = `A user completed a coding skill assessment and scored ${score}/125 points.
+      const prompt = `A user completed a coding skill assessment and scored ${score}/135 points.
 Their skill level is: ${skillLevel}
 
 Based on this score, provide a brief (2-3 sentences) personalized message:

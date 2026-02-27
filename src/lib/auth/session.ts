@@ -2,8 +2,13 @@ import { getIronSession, IronSession } from 'iron-session';
 import { cookies } from 'next/headers';
 import { SessionData } from '@/types/user';
 
+const sessionPassword = process.env.IRON_SESSION_PASSWORD;
+if (!sessionPassword || sessionPassword.length < 32) {
+  throw new Error('IRON_SESSION_PASSWORD must be set and at least 32 characters long');
+}
+
 export const sessionOptions = {
-  password: process.env.IRON_SESSION_PASSWORD as string,
+  password: sessionPassword,
   cookieName: 'workos_session',
   cookieOptions: {
     secure: process.env.NODE_ENV === 'production',

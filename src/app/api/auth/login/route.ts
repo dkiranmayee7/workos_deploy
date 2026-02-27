@@ -33,6 +33,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Verify role matches
+    if (user.role !== validatedData.role) {
+      const expectedRole = validatedData.role === 'STUDENT' ? 'student' : 'company';
+      return NextResponse.json(
+        { error: `This account is not registered as a ${expectedRole}` },
+        { status: 403 }
+      );
+    }
+
     // Create session
     const session = await getSession();
     session.userId = user.id;

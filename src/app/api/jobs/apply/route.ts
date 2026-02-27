@@ -13,9 +13,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (user.role !== 'USER') {
+    if (user.role !== 'STUDENT') {
       return NextResponse.json(
-        { error: 'Only users can apply to jobs' },
+        { error: 'Only students can apply to jobs' },
         { status: 403 }
       );
     }
