@@ -49,9 +49,16 @@ export function SignupForm() {
       });
 
       const data = await res.json();
+      console.log('API response:', data);
 
       if (!res.ok) {
-        toast.error(data.error || "Signup failed");
+        if (data.details && Array.isArray(data.details)) {
+          data.details.forEach((err: { message: string }) => {
+            toast.error(err.message);
+          });
+        } else {
+          toast.error(data.error || "Signup failed");
+        }
         return;
       }
 

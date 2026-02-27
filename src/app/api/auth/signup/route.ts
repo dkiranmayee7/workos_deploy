@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
 
     if (error.name === 'ZodError') {
       return NextResponse.json(
-        { error: 'Invalid input', details: error.errors },
+        { error: 'Invalid input', details: error.issues },
         { status: 400 }
       );
     }
