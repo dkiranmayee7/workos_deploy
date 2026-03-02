@@ -40,6 +40,8 @@ export async function POST(request: NextRequest) {
     let totalRuntime = 0;
     let status: 'ACCEPTED' | 'WRONG_ANSWER' | 'RUNTIME_ERROR' | 'TIME_LIMIT' = 'ACCEPTED';
 
+    let totalMemory = 0;
+
     // Execute against all test cases
     for (const testCase of testCases) {
       const { input, expectedOutput } = testCase;
@@ -47,7 +49,7 @@ export async function POST(request: NextRequest) {
       const executionResult = await executeCode(code, language, input);
 
       if (!executionResult.success) {
-        status = executionResult.error?.includes('timeout') ? 'TIME_LIMIT' : 'RUNTIME_ERROR';
+        status = executionResult.error?.includes('Time limit') ? 'TIME_LIMIT' : 'RUNTIME_ERROR';
         passedCount = 0;
         break;
       }
@@ -60,6 +62,7 @@ export async function POST(request: NextRequest) {
       }
 
       totalRuntime += executionResult.runtime || 0;
+      totalMemory += executionResult.memory || 0;
 
       results.push({
         input: testCase.isHidden ? '(hidden)' : input,
@@ -76,6 +79,7 @@ export async function POST(request: NextRequest) {
     }
 
     const avgRuntime = Math.round(totalRuntime / testCases.length);
+    const avgMemory = testCases.length > 0 ? Math.round(totalMemory / testCases.length) : null;
 
     // Save submission
     const submission = await prisma.submission.create({
@@ -86,7 +90,7 @@ export async function POST(request: NextRequest) {
         language,
         status,
         runtime: avgRuntime,
-        memory: null, // Piston doesn't provide memory usage
+        memory: avgMemory,
         testCasesPassed: passedCount,
         testCasesTotal: testCases.length,
       },

@@ -31,6 +31,7 @@ model User {
   jobs              Job[]
   applications      JobApplication[]
   githubRepos       GitHubRepo[]
+  authoredNotes     ApplicationNote[] @relation("NoteAuthor")
 
   @@map("users")
 }
@@ -169,20 +170,41 @@ enum JobType {
 
 // JobApplication model
 model JobApplication {
-  id           String            @id @default(uuid())
-  jobId        String
-  userId       String
-  coverLetter  String?           @db.Text
-  status       ApplicationStatus @default(PENDING)
-  appliedAt    DateTime          @default(now())
+  id             String            @id @default(uuid())
+  jobId          String
+  userId         String
+  coverLetter    String?           @db.Text
+  status         ApplicationStatus @default(PENDING)
+  appliedAt      DateTime          @default(now())
+  interviewDate  DateTime?
+  interviewNotes String?           @db.Text
 
-  job          Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
-  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job            Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notes          ApplicationNote[]
 
   @@unique([jobId, userId])
   @@index([jobId])
   @@index([userId])
+  @@index([status])
+  @@index([interviewDate])
   @@map("job_applications")
+}
+
+// ApplicationNote model
+model ApplicationNote {
+  id            String         @id @default(uuid())
+  applicationId String
+  authorId      String
+  content       String         @db.Text
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  application   JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  author        User           @relation("NoteAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@map("application_notes")
 }
 
 enum ApplicationStatus {

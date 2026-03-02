@@ -215,8 +215,8 @@ export default function JobDetailPage() {
 
   if (!job) return null;
 
-  const workModeIcon = { ONSITE: IconBuilding, REMOTE: IconHome, HYBRID: IconUsers }[job.workMode] || IconBuilding;
-  const WorkModeIcon = workModeIcon;
+  const workModeIcons: Record<string, typeof IconBuilding> = { ONSITE: IconBuilding, REMOTE: IconHome, HYBRID: IconUsers };
+  const WorkModeIcon = workModeIcons[job.workMode] || IconBuilding;
 
   return (
     <div className="min-h-screen bg-white">

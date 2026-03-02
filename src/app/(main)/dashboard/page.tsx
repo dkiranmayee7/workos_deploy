@@ -20,6 +20,7 @@ import {
   IconStar,
   IconChartBar,
   IconUsers,
+  IconUser,
   IconBolt,
   IconBrandGithub,
   IconGitFork,
@@ -960,7 +961,7 @@ function CompanyDashboard({ userData }: { userData: UserData | null }) {
     try {
       const [jobsRes, applicationsRes] = await Promise.all([
         fetch("/api/jobs/company"),
-        fetch("/api/applications/company"),
+        fetch("/api/applications/company?limit=10"),
       ]);
 
       if (jobsRes.ok) {
@@ -970,7 +971,9 @@ function CompanyDashboard({ userData }: { userData: UserData | null }) {
 
       if (applicationsRes.ok) {
         const applicationsData = await applicationsRes.json();
-        setApplications(Array.isArray(applicationsData) ? applicationsData : []);
+        // API returns { applications: [], pagination: {} }
+        const apps = applicationsData.applications || applicationsData;
+        setApplications(Array.isArray(apps) ? apps : []);
       }
     } catch (error) {
       console.error("Failed to fetch company data:", error);
