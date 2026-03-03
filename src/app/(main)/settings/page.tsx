@@ -10,6 +10,7 @@ import {
   IconUser,
   IconMail,
   IconBriefcase,
+  IconUnlink,
 } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 
@@ -18,6 +19,7 @@ export default function SettingsPage() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
 
   useEffect(() => {
     const github = searchParams.get("github");
@@ -67,6 +69,27 @@ export default function SettingsPage() {
     }
   };
 
+  const handleDisconnectGitHub = async () => {
+    setDisconnecting(true);
+    try {
+      const res = await fetch("/api/github/disconnect", { method: "POST" });
+      if (res.ok) {
+        toast.success("GitHub disconnected successfully");
+        setUser((prev: any) => ({
+          ...prev,
+          githubUsername: null,
+          githubAccessToken: null,
+        }));
+      } else {
+        toast.error("Failed to disconnect GitHub");
+      }
+    } catch (error) {
+      toast.error("Failed to disconnect GitHub");
+    } finally {
+      setDisconnecting(false);
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
@@ -88,7 +111,8 @@ export default function SettingsPage() {
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Settings</h1>
           <p className="text-gray-500 mb-8">Manage your account and integrations</p>
 
-          {/* GitHub Integration */}
+          {/* GitHub Integration - Only for Students/Developers */}
+          {user?.role !== "COMPANY" && (
           <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden mb-6">
             <div className="px-6 py-4 border-b border-gray-200 flex items-center gap-3">
               <IconBrandGithub className="h-6 w-6 text-gray-700" />
@@ -109,23 +133,42 @@ export default function SettingsPage() {
                 </div>
                 <div className="flex gap-3">
                   {user?.githubUsername ? (
-                    <button
-                      onClick={handleSyncRepos}
-                      disabled={syncing}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg font-medium border border-gray-200 hover:bg-gray-200 transition-colors disabled:opacity-50"
-                    >
-                      {syncing ? (
-                        <>
-                          <IconLoader2 className="h-4 w-4 animate-spin" />
-                          Syncing...
-                        </>
-                      ) : (
-                        <>
-                          <IconRefresh className="h-4 w-4" />
-                          Sync Repos
-                        </>
-                      )}
-                    </button>
+                    <>
+                      <button
+                        onClick={handleSyncRepos}
+                        disabled={syncing || disconnecting}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-lg font-medium border border-gray-200 hover:bg-gray-200 transition-colors disabled:opacity-50"
+                      >
+                        {syncing ? (
+                          <>
+                            <IconLoader2 className="h-4 w-4 animate-spin" />
+                            Syncing...
+                          </>
+                        ) : (
+                          <>
+                            <IconRefresh className="h-4 w-4" />
+                            Sync Repos
+                          </>
+                        )}
+                      </button>
+                      <button
+                        onClick={handleDisconnectGitHub}
+                        disabled={disconnecting || syncing}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-red-50 text-red-600 rounded-lg font-medium border border-red-200 hover:bg-red-100 transition-colors disabled:opacity-50"
+                      >
+                        {disconnecting ? (
+                          <>
+                            <IconLoader2 className="h-4 w-4 animate-spin" />
+                            Disconnecting...
+                          </>
+                        ) : (
+                          <>
+                            <IconUnlink className="h-4 w-4" />
+                            Disconnect
+                          </>
+                        )}
+                      </button>
+                    </>
                   ) : (
                     <button
                       onClick={handleConnectGitHub}
@@ -159,6 +202,7 @@ export default function SettingsPage() {
               )}
             </div>
           </div>
+          )}
 
           {/* Account Information */}
           <div className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">

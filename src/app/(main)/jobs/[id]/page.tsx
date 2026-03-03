@@ -148,6 +148,10 @@ export default function JobDetailPage() {
   };
 
   const handleApply = async () => {
+    if (!coverLetter.trim()) {
+      toast.error("Please write a cover letter before applying");
+      return;
+    }
     setIsApplying(true);
     try {
       const res = await fetch("/api/jobs/apply", {
@@ -405,7 +409,7 @@ export default function JobDetailPage() {
                     <h2 className="text-lg font-semibold text-gray-900 mb-4">Apply Now</h2>
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-sm text-gray-500 mb-2">Cover Letter</label>
+                        <label className="block text-sm text-gray-500 mb-2">Cover Letter <span className="text-red-500">*</span></label>
                         <textarea
                           value={coverLetter}
                           onChange={(e) => setCoverLetter(e.target.value)}
@@ -415,13 +419,13 @@ export default function JobDetailPage() {
                       </div>
                       <button
                         onClick={handleApply}
-                        disabled={isApplying}
-                        className="w-full py-3 rounded-xl bg-[#800020] text-white font-medium hover:bg-[#9a1a3a] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                        disabled={isApplying || !coverLetter.trim()}
+                        className="w-full py-3 rounded-xl bg-[#800020] text-white font-medium hover:bg-[#9a1a3a] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {isApplying ? <IconLoader2 className="h-5 w-5 animate-spin" /> : <IconSend className="h-5 w-5" />}
                         {isApplying ? "Submitting..." : "Submit Application"}
                       </button>
-                      <p className="text-xs text-gray-400 text-center">By applying, you agree to share your profile with {job.companyName}</p>
+                      <p className="text-xs text-gray-400 text-center">A cover letter is required. By applying, you agree to share your profile with {job.companyName}</p>
                     </div>
                   </div>
 

@@ -214,7 +214,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
+    <div className="min-h-screen bg-white overflow-x-hidden antialiased">
       {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
@@ -268,8 +268,9 @@ export default function Home() {
                 </button>
               </Link>
               <Link href="/signup">
-                <button className="px-5 py-2.5 bg-[#800020] text-white rounded-lg font-medium text-sm hover:bg-[#9a1a3a] transition-all shadow-lg shadow-[#800020]/25">
-                  Get Started Free
+                <button className="group relative px-5 py-2.5 bg-[#800020] text-white rounded-lg font-medium text-sm hover:bg-[#9a1a3a] transition-all shadow-lg shadow-[#800020]/25 overflow-hidden">
+                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-500" />
+                  <span className="relative">Get Started Free</span>
                 </button>
               </Link>
             </div>
@@ -279,12 +280,20 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20">
-        {/* Background Elements */}
+        {/* Background: grid + gradient orbs */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-0 w-[600px] h-[600px] bg-gradient-to-br from-[#800020]/10 to-transparent rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-0 w-[800px] h-[800px] bg-gradient-to-tl from-blue-500/5 to-transparent rounded-full blur-3xl" />
+          <div
+            className="absolute inset-0 opacity-[0.015]"
+            style={{
+              backgroundImage: `linear-gradient(rgba(128,0,32,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(128,0,32,0.5)_1px,transparent_1px)`,
+              backgroundSize: "64px 64px",
+            }}
+          />
+          <div className="absolute top-1/4 left-0 w-[600px] h-[600px] bg-gradient-to-br from-[#800020]/12 to-transparent rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-0 w-[800px] h-[800px] bg-gradient-to-tl from-blue-500/8 to-transparent rounded-full blur-3xl" />
+          <div className="absolute top-1/2 right-1/4 w-[400px] h-[400px] bg-gradient-to-br from-purple-500/5 to-transparent rounded-full blur-3xl" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(128,0,32,0.03)_0%,transparent_70%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(128,0,32,0.04)_0%,transparent_70%)]" />
           </div>
         </div>
 
@@ -298,36 +307,41 @@ export default function Home() {
             >
               <motion.div
                 variants={fadeInUp}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#800020]/10 rounded-full mb-6"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#800020]/10 rounded-full mb-6 border border-[#800020]/10"
               >
                 <IconStars className="h-4 w-4 text-[#800020]" />
-                <span className="text-sm font-medium text-[#800020]">
+                <span className="text-sm font-semibold text-[#800020] tracking-wide">
                   India's #1 Tech Career Platform
                 </span>
               </motion.div>
 
               <motion.h1
                 variants={fadeInUp}
-                className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6"
+                className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[1.1] mb-6 tracking-tight"
               >
-                Land Your
-                <span className="relative">
-                  <span className="relative z-10 text-[#800020]">
-                    {" "}
-                    Dream Job{" "}
+                Land Your{" "}
+                <span className="relative inline-block">
+                  <span className="relative z-10 bg-gradient-to-r from-[#800020] via-[#a91d4a] to-[#800020] bg-clip-text text-transparent">
+                    Dream Job
                   </span>
                   <svg
-                    className="absolute -bottom-2 left-0 w-full"
+                    className="absolute -bottom-1 left-0 w-full"
                     viewBox="0 0 300 12"
                     fill="none"
                   >
                     <path
                       d="M2 10C50 4 150 2 298 10"
-                      stroke="#800020"
+                      stroke="url(#hero-underline)"
                       strokeWidth="4"
                       strokeLinecap="round"
-                      opacity="0.3"
+                      opacity="0.5"
                     />
+                    <defs>
+                      <linearGradient id="hero-underline" x1="0" y1="0" x2="1" y2="0">
+                        <stop stopColor="#800020" />
+                        <stop offset="1" stopColor="#a91d4a" />
+                      </linearGradient>
+                    </defs>
                   </svg>
                 </span>
                 <br />
@@ -347,9 +361,10 @@ export default function Home() {
                 className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
               >
                 <Link href="/signup">
-                  <button className="group px-8 py-4 bg-[#800020] text-white rounded-xl font-semibold text-lg hover:bg-[#9a1a3a] transition-all shadow-xl shadow-[#800020]/30 flex items-center justify-center gap-2">
+                  <button className="group relative px-8 py-4 bg-[#800020] text-white rounded-xl font-semibold text-lg hover:bg-[#9a1a3a] transition-all shadow-xl shadow-[#800020]/30 flex items-center justify-center gap-2 overflow-hidden">
+                    <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                     Start Your Journey
-                    <IconArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                    <IconArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform relative z-10" />
                   </button>
                 </Link>
                 <Link href="#how-it-works">
@@ -386,10 +401,10 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.3 }}
-              className="relative h-[500px] lg:h-[600px] hidden lg:block"
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="relative h-[380px] md:h-[450px] lg:h-[600px] hidden md:block"
             >
               {/* Hero Visual - Code Editor Style */}
               <div className="absolute inset-0 flex items-center justify-center">
@@ -622,18 +637,18 @@ export default function Home() {
         >
           <motion.div
             animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-6 h-10 rounded-full border-2 border-gray-300 flex items-start justify-center p-2"
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            className="w-7 h-11 rounded-full border-2 border-[#800020]/20 flex items-start justify-center pt-2.5"
           >
-            <div className="w-1 h-2 bg-gray-400 rounded-full" />
+            <div className="w-1 h-2.5 bg-[#800020]/60 rounded-full" />
           </motion.div>
         </motion.div>
       </section>
 
       {/* Stats Section */}
-      <Section className="bg-gray-50 border-y border-gray-100">
+      <Section className="bg-gradient-to-b from-gray-50 to-white border-y border-gray-100">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, index) => {
               const { count, ref } = useCounter(stat.value);
               return (
@@ -644,13 +659,13 @@ export default function Home() {
                   viewport={{ once: true }}
                   variants={scaleIn}
                   ref={ref}
-                  className="text-center"
+                  className="text-center p-6 rounded-2xl bg-white/80 border border-gray-100 hover:border-[#800020]/10 hover:shadow-lg hover:shadow-[#800020]/5 transition-all duration-300"
                 >
-                  <div className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
+                  <div className="text-3xl md:text-4xl lg:text-5xl font-bold bg-gradient-to-br from-gray-900 to-gray-700 bg-clip-text text-transparent mb-2">
                     {count.toLocaleString()}
                     {stat.suffix}
                   </div>
-                  <div className="text-gray-500 font-medium">{stat.label}</div>
+                  <div className="text-gray-500 font-medium text-sm md:text-base">{stat.label}</div>
                 </motion.div>
               );
             })}
@@ -705,17 +720,18 @@ export default function Home() {
               <motion.div
                 key={index}
                 variants={fadeInUp}
-                className="group p-8 bg-white rounded-2xl border border-gray-200 hover:border-gray-300 hover:shadow-xl transition-all duration-300"
+                className="group relative p-8 bg-white rounded-2xl border border-gray-200 hover:border-[#800020]/20 hover:shadow-xl hover:shadow-gray-200/50 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
               >
+                <div className="absolute inset-0 bg-gradient-to-br from-[#800020]/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div
-                  className={`h-14 w-14 ${feature.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}
+                  className={`relative h-14 w-14 ${feature.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-lg transition-all duration-300`}
                 >
                   <feature.icon className="h-7 w-7 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                <h3 className="relative text-xl font-bold text-gray-900 mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="relative text-gray-600 leading-relaxed">
                   {feature.description}
                 </p>
               </motion.div>
@@ -777,14 +793,14 @@ export default function Home() {
                   variants={fadeInUp}
                   className="relative"
                 >
-                  <div className="bg-white rounded-2xl p-8 border border-gray-200 hover:shadow-lg transition-shadow relative z-10">
-                    <div className="text-6xl font-bold text-gray-100 mb-4">
+                  <div className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#800020]/15 hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-300 relative z-10">
+                    <div className="text-6xl font-bold text-[#800020]/10 group-hover:text-[#800020]/15 mb-4 transition-colors">
                       {step.number}
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
                       {step.title}
                     </h3>
-                    <p className="text-gray-600">{step.description}</p>
+                    <p className="text-gray-600 leading-relaxed">{step.description}</p>
                   </div>
                   {index < steps.length - 1 && (
                     <div className="hidden lg:flex absolute top-1/2 -right-4 z-20">
@@ -837,7 +853,7 @@ export default function Home() {
               {[...companies, ...companies].map((company, index) => (
                 <div
                   key={index}
-                  className="flex-shrink-0 px-8 py-4 bg-gray-50 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-white transition-all"
+                  className="flex-shrink-0 px-8 py-4 bg-white rounded-xl border border-gray-200 hover:border-[#800020]/20 hover:shadow-md transition-all grayscale hover:grayscale-0 opacity-80 hover:opacity-100"
                 >
                   <span className="text-xl font-bold text-gray-700">
                     {company}
@@ -915,14 +931,20 @@ export default function Home() {
               <motion.div
                 key={index}
                 variants={fadeInUp}
-                className="bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow"
+                className="bg-white p-8 rounded-2xl border border-gray-200 hover:border-[#800020]/15 hover:shadow-xl hover:shadow-gray-200/50 transition-all duration-300 relative overflow-hidden"
               >
-                <IconQuote className="h-10 w-10 text-[#800020]/20 mb-4" />
-                <p className="text-gray-700 text-lg mb-6 leading-relaxed">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-[#800020]/5 to-transparent rounded-bl-3xl" />
+                <div className="flex gap-1 mb-4">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <IconStars key={star} className="h-5 w-5 text-amber-400 fill-amber-400" />
+                  ))}
+                </div>
+                <IconQuote className="h-10 w-10 text-[#800020]/15 mb-2 -mt-2" />
+                <p className="text-gray-700 text-lg mb-6 leading-relaxed relative">
                   "{testimonial.quote}"
                 </p>
                 <div className="flex items-center gap-4">
-                  <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#800020] to-[#b91c3c] flex items-center justify-center text-white font-bold">
+                  <div className="h-12 w-12 rounded-full bg-gradient-to-br from-[#800020] to-[#a91d4a] flex items-center justify-center text-white font-bold shadow-lg shadow-[#800020]/20">
                     {testimonial.avatar}
                   </div>
                   <div>
@@ -948,7 +970,7 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#800020] to-[#5a0016] p-12 md:p-16 text-center"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#800020] via-[#6b001a] to-[#5a0016] p-12 md:p-16 text-center shadow-2xl shadow-[#800020]/25"
           >
             {/* Background pattern */}
             <div className="absolute inset-0 opacity-10">
@@ -959,22 +981,24 @@ export default function Home() {
                 }}
               />
             </div>
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-white/5 rounded-full blur-3xl" />
 
             <div className="relative z-10">
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
                 Ready to Launch Your
                 <br />
                 Tech Career?
               </h2>
-              <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+              <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
                 Join 50,000+ developers who have already transformed their
                 careers with WorkOS. Start for free today.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/signup">
-                  <button className="group px-8 py-4 bg-white text-[#800020] rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all shadow-xl flex items-center justify-center gap-2">
+                  <button className="group relative px-8 py-4 bg-white text-[#800020] rounded-xl font-semibold text-lg hover:bg-gray-50 transition-all shadow-xl flex items-center justify-center gap-2 overflow-hidden">
+                    <span className="absolute inset-0 bg-gradient-to-r from-transparent via-[#800020]/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                     Get Started Free
-                    <IconArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                    <IconArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform relative z-10" />
                   </button>
                 </Link>
                 <Link href="/jobs">
@@ -990,7 +1014,7 @@ export default function Home() {
       </Section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-6">
+      <footer className="bg-gray-900 text-white py-8 border-t border-gray-800">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Left side - Platform label and links */}

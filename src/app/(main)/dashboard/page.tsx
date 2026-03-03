@@ -269,7 +269,8 @@ function StudentDashboard({ userData }: { userData: UserData | null }) {
   const fetchDashboardData = async () => {
     try {
       const problemsRes = await fetch("/api/problems");
-      const problems = await problemsRes.json();
+      const problemsData = await problemsRes.json();
+      const problems = Array.isArray(problemsData) ? problemsData : [];
 
       const solved = problems.filter((p: Problem) => p.solved);
       const unsolved = problems.filter((p: Problem) => !p.solved);
@@ -1018,9 +1019,12 @@ function StudentDashboard({ userData }: { userData: UserData | null }) {
                               </span>
                             </div>
                             {application.interviewNotes && (
-                              <p className="text-sm text-gray-600 mt-2 p-2 bg-gray-50 rounded-lg">
-                                {application.interviewNotes}
-                              </p>
+                              <div className="mt-3 p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                                <p className="text-xs font-medium text-blue-700 mb-1">Interview Details</p>
+                                <p className="text-sm text-blue-900">
+                                  {application.interviewNotes}
+                                </p>
+                              </div>
                             )}
                           </div>
                         </div>

@@ -117,8 +117,22 @@ Provide:
 
 Keep it concise and actionable. Be encouraging but honest.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  try {
+    const result = await geminiModel.generateContent(prompt);
+    return result.response.text();
+  } catch (error: any) {
+    console.error("AI Recommendations error:", error);
+    // Return fallback recommendations based on stats
+    const total = solvedProblems.length;
+    const level = total < 10 ? "beginner" : total < 50 ? "intermediate" : "advanced";
+    return `**Skill Assessment**: You're at a ${level} level with ${total} problems solved.
+
+**Focus Areas**: ${Object.keys(tagCounts).slice(0, 3).join(", ") || "Arrays, Strings, Two Pointers"}
+
+**Next Steps**: ${difficultyCounts.easy < 10 ? "Focus on Easy problems to build fundamentals." : difficultyCounts.medium < 20 ? "Move on to Medium difficulty problems." : "Challenge yourself with Hard problems!"}
+
+**Motivation**: Keep practicing consistently - every problem solved makes you a better developer!`;
+  }
 }
 
 export async function getDailyChallenge(
@@ -128,29 +142,49 @@ export async function getDailyChallenge(
   const unsolvedProblems = availableProblems.filter(p => !solvedProblems.includes(p.id));
 
   if (unsolvedProblems.length === 0) {
-    return { suggestion: "You've solved all available problems! Amazing work!", problemId: null };
+    return { suggestion: "You've solved all available problems! Amazing work!", problemId: null, problem: null };
   }
 
-  const prompt = `Pick ONE problem from this list as today's challenge. Consider variety in difficulty and topics.
+  // Fallback: Pick a random problem weighted by difficulty
+  const pickRandomProblem = () => {
+    // Prefer medium difficulty for daily challenge
+    const mediumProblems = unsolvedProblems.filter(p => p.difficulty === "MEDIUM");
+    const easyProblems = unsolvedProblems.filter(p => p.difficulty === "EASY");
+    const pool = mediumProblems.length > 0 ? mediumProblems : easyProblems.length > 0 ? easyProblems : unsolvedProblems;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+
+  try {
+    const prompt = `Pick ONE problem from this list as today's challenge. Consider variety in difficulty and topics.
 
 Available problems:
 ${unsolvedProblems.slice(0, 10).map(p => `- ${p.title} (${p.difficulty}) [${p.tags.join(", ")}]`).join("\n")}
 
 Respond with ONLY the exact problem title, nothing else.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  const suggestedTitle = result.response.text().trim();
+    const result = await geminiModel.generateContent(prompt);
+    const suggestedTitle = result.response.text().trim();
 
-  const matchedProblem = unsolvedProblems.find(p =>
-    p.title.toLowerCase().includes(suggestedTitle.toLowerCase()) ||
-    suggestedTitle.toLowerCase().includes(p.title.toLowerCase())
-  );
+    const matchedProblem = unsolvedProblems.find(p =>
+      p.title.toLowerCase().includes(suggestedTitle.toLowerCase()) ||
+      suggestedTitle.toLowerCase().includes(p.title.toLowerCase())
+    );
 
-  return {
-    suggestion: matchedProblem ? `Today's challenge: ${matchedProblem.title}` : suggestedTitle,
-    problemId: matchedProblem?.id || null,
-    problem: matchedProblem || null,
-  };
+    return {
+      suggestion: matchedProblem ? `Today's challenge: ${matchedProblem.title}` : suggestedTitle,
+      problemId: matchedProblem?.id || null,
+      problem: matchedProblem || null,
+    };
+  } catch (error: any) {
+    console.error("AI Daily Challenge error:", error);
+    // Fallback to random selection
+    const randomProblem = pickRandomProblem();
+    return {
+      suggestion: `Today's challenge: ${randomProblem.title}`,
+      problemId: randomProblem.id,
+      problem: randomProblem,
+    };
+  }
 }
 
 export async function debugCode(userCode: string, language: string, error: string) {
