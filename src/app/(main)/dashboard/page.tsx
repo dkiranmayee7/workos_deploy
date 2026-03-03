@@ -85,6 +85,24 @@ interface Job {
   createdAt: string;
 }
 
+interface StudentApplication {
+  id: string;
+  status: string;
+  appliedAt: string;
+  interviewDate: string | null;
+  interviewNotes: string | null;
+  job: {
+    id: string;
+    title: string;
+    companyName: string;
+    location: string;
+    type: string;
+    company?: {
+      companyLogo: string | null;
+    };
+  };
+}
+
 interface JobApplication {
   id: string;
   status: string;
@@ -157,12 +175,14 @@ function StudentDashboard({ userData }: { userData: UserData | null }) {
   const [githubRepos, setGithubRepos] = useState<GitHubRepo[]>([]);
   const [jobsCount, setJobsCount] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [applications, setApplications] = useState<StudentApplication[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchJobs();
     fetchRecentSubmissions();
     fetchGitHubRepos();
+    fetchApplications();
   }, []);
 
   useEffect(() => {
@@ -190,6 +210,18 @@ function StudentDashboard({ userData }: { userData: UserData | null }) {
       }
     } catch (error) {
       console.error("Failed to fetch GitHub repos:", error);
+    }
+  };
+
+  const fetchApplications = async () => {
+    try {
+      const res = await fetch("/api/applications/student");
+      if (res.ok) {
+        const data = await res.json();
+        setApplications(Array.isArray(data) ? data : []);
+      }
+    } catch (error) {
+      console.error("Failed to fetch applications:", error);
     }
   };
 
@@ -898,6 +930,170 @@ function StudentDashboard({ userData }: { userData: UserData | null }) {
                 </div>
               </div>
             )}
+          </motion.div>
+        )}
+
+        {/* Upcoming Interviews Section */}
+        {applications.filter(app => app.interviewDate).length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.48 }}
+            className="mb-8"
+          >
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                  <IconCalendar className="h-6 w-6 text-[#800020]" />
+                  Upcoming Interviews
+                </h2>
+                <p className="text-gray-500 text-sm">Your scheduled interviews with companies</p>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              {applications
+                .filter(app => app.interviewDate)
+                .sort((a, b) => new Date(a.interviewDate!).getTime() - new Date(b.interviewDate!).getTime())
+                .map((application) => {
+                  const interviewDate = new Date(application.interviewDate!);
+                  const isUpcoming = interviewDate > new Date();
+                  const isToday = interviewDate.toDateString() === new Date().toDateString();
+
+                  return (
+                    <div
+                      key={application.id}
+                      className={`rounded-xl border bg-white shadow-sm overflow-hidden ${
+                        isToday ? "border-[#800020] ring-2 ring-[#800020]/20" : "border-gray-200"
+                      }`}
+                    >
+                      <div className={`px-4 py-2 ${
+                        isToday ? "bg-[#800020] text-white" : isUpcoming ? "bg-blue-50 text-blue-700" : "bg-gray-100 text-gray-600"
+                      }`}>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <IconCalendar className="h-4 w-4" />
+                            <span className="text-sm font-medium">
+                              {isToday ? "Today" : interviewDate.toLocaleDateString("en-US", {
+                                weekday: "long",
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                              })}
+                            </span>
+                          </div>
+                          <span className="text-sm font-medium">
+                            {interviewDate.toLocaleTimeString("en-US", {
+                              hour: "numeric",
+                              minute: "2-digit",
+                              hour12: true,
+                            })}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="p-4">
+                        <div className="flex items-start gap-3">
+                          <div className="h-10 w-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <IconBuilding className="h-5 w-5 text-gray-500" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h3 className="font-semibold text-gray-900 truncate">
+                              {application.job.title}
+                            </h3>
+                            <p className="text-sm text-gray-500 truncate">
+                              {application.job.companyName}
+                            </p>
+                            <div className="flex items-center gap-2 mt-2">
+                              <span className="flex items-center gap-1 text-xs text-gray-500">
+                                <IconMapPin className="h-3 w-3" />
+                                {application.job.location}
+                              </span>
+                              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                                application.status === "PENDING" ? "bg-yellow-100 text-yellow-700" :
+                                application.status === "REVIEWED" ? "bg-blue-100 text-blue-700" :
+                                application.status === "ACCEPTED" ? "bg-green-100 text-green-700" :
+                                "bg-gray-100 text-gray-600"
+                              }`}>
+                                {application.status}
+                              </span>
+                            </div>
+                            {application.interviewNotes && (
+                              <p className="text-sm text-gray-600 mt-2 p-2 bg-gray-50 rounded-lg">
+                                {application.interviewNotes}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+          </motion.div>
+        )}
+
+        {/* My Applications Section */}
+        {applications.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.49 }}
+            className="mb-8"
+          >
+            <div className="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+              <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg font-semibold text-gray-900">My Applications</h2>
+                  <p className="text-sm text-gray-500">Track your job application status</p>
+                </div>
+                <Link href="/jobs" className="text-sm text-[#800020] hover:underline font-medium">
+                  Browse Jobs
+                </Link>
+              </div>
+              <div className="divide-y divide-gray-100">
+                {applications.slice(0, 5).map((application) => (
+                  <Link key={application.id} href={`/jobs/${application.job.id}`}>
+                    <div className="px-6 py-4 hover:bg-gray-50 transition-colors flex items-center justify-between group">
+                      <div className="flex items-center gap-4">
+                        <div className="h-10 w-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                          <IconBriefcase className="h-5 w-5 text-gray-500" />
+                        </div>
+                        <div>
+                          <h3 className="font-medium text-gray-900 group-hover:text-[#800020] transition-colors">
+                            {application.job.title}
+                          </h3>
+                          <div className="flex items-center gap-3 mt-1 text-sm text-gray-500">
+                            <span>{application.job.companyName}</span>
+                            <span className="flex items-center gap-1">
+                              <IconMapPin className="h-3.5 w-3.5" />
+                              {application.job.location}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        {application.interviewDate && (
+                          <span className="flex items-center gap-1 text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full font-medium">
+                            <IconCalendar className="h-3 w-3" />
+                            Interview Scheduled
+                          </span>
+                        )}
+                        <span className={`text-xs px-2 py-1 rounded font-medium ${
+                          application.status === "PENDING" ? "bg-yellow-100 text-yellow-700" :
+                          application.status === "REVIEWED" ? "bg-blue-100 text-blue-700" :
+                          application.status === "ACCEPTED" ? "bg-green-100 text-green-700" :
+                          application.status === "REJECTED" ? "bg-red-100 text-red-700" :
+                          "bg-gray-100 text-gray-600"
+                        }`}>
+                          {application.status}
+                        </span>
+                        <IconArrowRight className="h-4 w-4 text-gray-400 group-hover:text-[#800020] group-hover:translate-x-1 transition-all" />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </motion.div>
         )}
 
