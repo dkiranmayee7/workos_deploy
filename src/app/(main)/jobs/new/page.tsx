@@ -83,6 +83,7 @@ export default function NewJobPage() {
                   label="Location"
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                  placeholder="e.g. Bangalore, India"
                   required
                 />
 
