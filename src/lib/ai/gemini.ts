@@ -88,7 +88,8 @@ Keep the analysis concise. Use Big O notation.`;
 
 export async function getPersonalizedRecommendations(
   solvedProblems: { title: string; difficulty: string; tags: string[] }[],
-  totalProblems: { title: string; difficulty: string; tags: string[] }[]
+  totalProblems: { title: string; difficulty: string; tags: string[] }[],
+  userSkillLevel?: string | null
 ) {
   const solvedTags = solvedProblems.flatMap(p => p.tags);
   const tagCounts: Record<string, number> = {};
@@ -102,16 +103,22 @@ export async function getPersonalizedRecommendations(
     hard: solvedProblems.filter(p => p.difficulty === "HARD").length,
   };
 
+  // Format skill level for display
+  const skillLevelDisplay = userSkillLevel
+    ? userSkillLevel.charAt(0) + userSkillLevel.slice(1).toLowerCase()
+    : null;
+
   const prompt = `You are a coding practice advisor. Based on the student's progress, provide personalized recommendations.
 
 Student Progress:
+- Assessed Skill Level: ${skillLevelDisplay || "Not assessed yet"}
 - Total solved: ${solvedProblems.length} out of ${totalProblems.length} problems
 - Easy: ${difficultyCounts.easy}, Medium: ${difficultyCounts.medium}, Hard: ${difficultyCounts.hard}
 - Topics practiced: ${Object.entries(tagCounts).map(([tag, count]) => `${tag}(${count})`).join(", ") || "None yet"}
 
 Provide:
-1. **Skill Assessment**: Brief assessment of their current level (1-2 sentences)
-2. **Focus Areas**: 2-3 topics they should practice more
+1. **Skill Level**: ${skillLevelDisplay || "Not assessed"} ${solvedProblems.length > 0 ? `(${solvedProblems.length} problems solved)` : ""}
+2. **Focus Areas**: 2-3 topics they should practice more based on their level
 3. **Next Steps**: Specific advice on what difficulty/topics to tackle next
 4. **Motivation**: An encouraging message
 
@@ -122,16 +129,48 @@ Keep it concise and actionable. Be encouraging but honest.`;
     return result.response.text();
   } catch (error: any) {
     console.error("AI Recommendations error:", error);
-    // Return fallback recommendations based on stats
+    // Return fallback recommendations based on actual stats
     const total = solvedProblems.length;
-    const level = total < 10 ? "beginner" : total < 50 ? "intermediate" : "advanced";
-    return `**Skill Assessment**: You're at a ${level} level with ${total} problems solved.
+    const totalAvailable = totalProblems.length;
 
-**Focus Areas**: ${Object.keys(tagCounts).slice(0, 3).join(", ") || "Arrays, Strings, Two Pointers"}
+    // Use user's assessed skill level if available, otherwise calculate from progress
+    let displayLevel = skillLevelDisplay;
+    if (!displayLevel) {
+      if (total >= 50 || (total >= 20 && difficultyCounts.hard >= 5)) {
+        displayLevel = "Advanced";
+      } else if (total >= 10 || difficultyCounts.medium >= 3) {
+        displayLevel = "Intermediate";
+      } else {
+        displayLevel = "Beginner";
+      }
+    }
 
-**Next Steps**: ${difficultyCounts.easy < 10 ? "Focus on Easy problems to build fundamentals." : difficultyCounts.medium < 20 ? "Move on to Medium difficulty problems." : "Challenge yourself with Hard problems!"}
+    // Find topics the user hasn't practiced much by checking all available tags
+    const allTags = new Set(totalProblems.flatMap(p => p.tags));
+    const unsolvedTags = [...allTags].filter(tag => !tagCounts[tag] || tagCounts[tag] < 2);
+    const focusAreas = unsolvedTags.slice(0, 3).join(", ") || Object.keys(tagCounts).slice(0, 3).join(", ") || "Arrays, Strings, Hash Tables";
 
-**Motivation**: Keep practicing consistently - every problem solved makes you a better developer!`;
+    // Next steps based on skill level
+    let nextSteps = "Start with Easy problems to build your foundation.";
+    if (userSkillLevel === "EXPERT" || userSkillLevel === "ADVANCED") {
+      nextSteps = "Focus on Hard problems and system design to sharpen your skills.";
+    } else if (userSkillLevel === "INTERMEDIATE") {
+      nextSteps = "Tackle Medium problems and start attempting Hard ones.";
+    } else if (difficultyCounts.easy >= 10 && difficultyCounts.medium < 10) {
+      nextSteps = "You've built a good foundation! Start tackling Medium problems to level up.";
+    } else if (difficultyCounts.medium >= 10) {
+      nextSteps = "Great progress on Medium! Try some Hard problems to master advanced concepts.";
+    } else if (total > 0) {
+      nextSteps = "Keep solving more Easy problems and gradually add Medium ones.";
+    }
+
+    return `**Skill Level**: ${displayLevel}${userSkillLevel ? " (Assessed)" : " (Based on progress)"} — ${total} out of ${totalAvailable} problems solved${total > 0 ? ` (${difficultyCounts.easy} Easy, ${difficultyCounts.medium} Medium, ${difficultyCounts.hard} Hard)` : ""}
+
+**Focus Areas**: ${focusAreas}
+
+**Next Steps**: ${nextSteps}
+
+**Motivation**: ${total === 0 ? "Every expert was once a beginner. Start with your first problem today!" : "Keep practicing consistently - every problem solved makes you a better developer!"}`;
   }
 }
 

@@ -20,11 +20,11 @@ interface Problem {
 }
 
 interface AIInsightsProps {
-  solvedProblems: Problem[];
-  totalProblems: Problem[];
+  solvedProblems?: Problem[];
+  totalProblems?: Problem[];
 }
 
-export function AIInsights({ solvedProblems, totalProblems }: AIInsightsProps) {
+export function AIInsights({ solvedProblems = [], totalProblems = [] }: AIInsightsProps) {
   const [recommendations, setRecommendations] = useState<string | null>(null);
   const [dailyChallenge, setDailyChallenge] = useState<{
     suggestion: string;
@@ -40,7 +40,7 @@ export function AIInsights({ solvedProblems, totalProblems }: AIInsightsProps) {
       const res = await fetch("/api/ai/recommendations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ solvedProblems, totalProblems }),
+        body: JSON.stringify({}),
       });
       const data = await res.json();
       setRecommendations(data.recommendations);
@@ -57,7 +57,7 @@ export function AIInsights({ solvedProblems, totalProblems }: AIInsightsProps) {
       const res = await fetch("/api/ai/recommendations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ solvedProblems, totalProblems, type: "daily" }),
+        body: JSON.stringify({ type: "daily" }),
       });
       const data = await res.json();
       setDailyChallenge(data);
@@ -69,10 +69,8 @@ export function AIInsights({ solvedProblems, totalProblems }: AIInsightsProps) {
   };
 
   useEffect(() => {
-    if (totalProblems.length > 0) {
-      fetchDailyChallenge();
-    }
-  }, [totalProblems.length]);
+    fetchDailyChallenge();
+  }, []);
 
   return (
     <div className="space-y-4">

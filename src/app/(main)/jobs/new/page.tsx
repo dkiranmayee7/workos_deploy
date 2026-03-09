@@ -105,7 +105,7 @@ export default function NewJobPage() {
                   label="Salary (Optional)"
                   value={formData.salary}
                   onChange={(e) => setFormData({ ...formData, salary: e.target.value })}
-                  placeholder="e.g. $80k - $120k"
+                  placeholder="e.g. ₹8 LPA - ₹12 LPA"
                 />
 
                 <Input
