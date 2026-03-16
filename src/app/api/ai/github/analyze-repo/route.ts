@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth/session';
-import { geminiModel } from '@/lib/ai/gemini';
+import { generateContent } from '@/lib/ai/openai';
 
 interface Repo {
   repoName: string;
@@ -106,8 +106,7 @@ How does this project look to potential employers?
 
 Be specific, constructive, and encouraging. Format the response in clean markdown.`;
 
-    const result = await geminiModel.generateContent(prompt);
-    const analysis = result.response.text();
+    const analysis = await generateContent(prompt);
 
     return NextResponse.json({ analysis });
   } catch (error) {

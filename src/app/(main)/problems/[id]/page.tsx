@@ -31,6 +31,8 @@ interface Problem {
     javascript: string;
     python: string;
     java: string;
+    c?: string;
+    cpp?: string;
   };
   testCases: Array<{
     input: string;
@@ -45,7 +47,7 @@ export default function ProblemPage() {
   const router = useRouter();
   const [problem, setProblem] = useState<Problem | null>(null);
   const [code, setCode] = useState("");
-  const [language, setLanguage] = useState<"JAVASCRIPT" | "PYTHON" | "JAVA">("JAVASCRIPT");
+  const [language, setLanguage] = useState<"JAVASCRIPT" | "PYTHON" | "JAVA" | "C" | "CPP">("JAVASCRIPT");
   const [testResults, setTestResults] = useState<any[]>([]);
   const [isRunning, setIsRunning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -61,6 +63,8 @@ export default function ProblemPage() {
         JAVASCRIPT: problem.starterCode.javascript,
         PYTHON: problem.starterCode.python,
         JAVA: problem.starterCode.java,
+        C: problem.starterCode.c || "// Write your C code here\n#include <stdio.h>\n\nint main() {\n    return 0;\n}",
+        CPP: problem.starterCode.cpp || "// Write your C++ code here\n#include <iostream>\nusing namespace std;\n\nint main() {\n    return 0;\n}",
       };
       setCode(starterCodeMap[language]);
     }
@@ -227,7 +231,7 @@ export default function ProblemPage() {
   const rightPanel = (
     <div className="h-full flex flex-col bg-white">
       <div className="p-3 border-b border-gray-200 flex items-center gap-2 bg-gray-50 flex-shrink-0">
-        {(["JAVASCRIPT", "PYTHON", "JAVA"] as const).map((lang) => (
+        {(["JAVASCRIPT", "PYTHON", "JAVA", "C", "CPP"] as const).map((lang) => (
           <button
             key={lang}
             onClick={() => setLanguage(lang)}
@@ -237,7 +241,7 @@ export default function ProblemPage() {
                 : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
             }`}
           >
-            {lang === "JAVASCRIPT" ? "JavaScript" : lang === "PYTHON" ? "Python" : "Java"}
+            {lang === "JAVASCRIPT" ? "JavaScript" : lang === "PYTHON" ? "Python" : lang === "JAVA" ? "Java" : lang === "C" ? "C" : "C++"}
           </button>
         ))}
       </div>

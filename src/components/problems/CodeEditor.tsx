@@ -14,6 +14,8 @@ export function CodeEditor({ code, onChange, language, height = "500px" }: CodeE
     JAVASCRIPT: "javascript",
     PYTHON: "python",
     JAVA: "java",
+    C: "c",
+    CPP: "cpp",
   };
 
   return (

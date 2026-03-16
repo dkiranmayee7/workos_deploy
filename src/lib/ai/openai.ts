@@ -1,8 +1,19 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import OpenAI from "openai";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY || "",
+});
 
-export const geminiModel = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+// Default model for general tasks
+const DEFAULT_MODEL = "gpt-4o-mini";
+
+export async function generateContent(prompt: string, model: string = DEFAULT_MODEL): Promise<string> {
+  const response = await openai.chat.completions.create({
+    model,
+    messages: [{ role: "user", content: prompt }],
+  });
+  return response.choices[0]?.message?.content || "";
+}
 
 export async function getAIHint(problemTitle: string, problemDescription: string, userCode: string, language: string) {
   const prompt = `You are a coding mentor helping a student solve a LeetCode-style problem.
@@ -21,8 +32,7 @@ Provide a helpful hint WITHOUT giving away the complete solution. Guide them tow
 - Keep the hint concise (2-3 sentences)
 - Be encouraging`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function reviewCode(problemTitle: string, problemDescription: string, userCode: string, language: string) {
@@ -44,8 +54,7 @@ Provide a brief code review covering:
 
 Keep the review concise and actionable. Use markdown formatting.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function explainApproach(problemTitle: string, problemDescription: string, constraints: string) {
@@ -64,8 +73,7 @@ Explain the optimal approach to solve this problem:
 Do NOT provide actual code. Focus on teaching the approach.
 Keep it concise and beginner-friendly.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function analyzeComplexity(userCode: string, language: string) {
@@ -82,8 +90,7 @@ Provide:
 
 Keep the analysis concise. Use Big O notation.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function getPersonalizedRecommendations(
@@ -103,7 +110,6 @@ export async function getPersonalizedRecommendations(
     hard: solvedProblems.filter(p => p.difficulty === "HARD").length,
   };
 
-  // Format skill level for display
   const skillLevelDisplay = userSkillLevel
     ? userSkillLevel.charAt(0) + userSkillLevel.slice(1).toLowerCase()
     : null;
@@ -125,15 +131,12 @@ Provide:
 Keep it concise and actionable. Be encouraging but honest.`;
 
   try {
-    const result = await geminiModel.generateContent(prompt);
-    return result.response.text();
+    return await generateContent(prompt);
   } catch (error: any) {
     console.error("AI Recommendations error:", error);
-    // Return fallback recommendations based on actual stats
     const total = solvedProblems.length;
     const totalAvailable = totalProblems.length;
 
-    // Use user's assessed skill level if available, otherwise calculate from progress
     let displayLevel = skillLevelDisplay;
     if (!displayLevel) {
       if (total >= 50 || (total >= 20 && difficultyCounts.hard >= 5)) {
@@ -145,12 +148,10 @@ Keep it concise and actionable. Be encouraging but honest.`;
       }
     }
 
-    // Find topics the user hasn't practiced much by checking all available tags
     const allTags = new Set(totalProblems.flatMap(p => p.tags));
     const unsolvedTags = [...allTags].filter(tag => !tagCounts[tag] || tagCounts[tag] < 2);
     const focusAreas = unsolvedTags.slice(0, 3).join(", ") || Object.keys(tagCounts).slice(0, 3).join(", ") || "Arrays, Strings, Hash Tables";
 
-    // Next steps based on skill level
     let nextSteps = "Start with Easy problems to build your foundation.";
     if (userSkillLevel === "EXPERT" || userSkillLevel === "ADVANCED") {
       nextSteps = "Focus on Hard problems and system design to sharpen your skills.";
@@ -184,9 +185,7 @@ export async function getDailyChallenge(
     return { suggestion: "You've solved all available problems! Amazing work!", problemId: null, problem: null };
   }
 
-  // Fallback: Pick a random problem weighted by difficulty
   const pickRandomProblem = () => {
-    // Prefer medium difficulty for daily challenge
     const mediumProblems = unsolvedProblems.filter(p => p.difficulty === "MEDIUM");
     const easyProblems = unsolvedProblems.filter(p => p.difficulty === "EASY");
     const pool = mediumProblems.length > 0 ? mediumProblems : easyProblems.length > 0 ? easyProblems : unsolvedProblems;
@@ -201,8 +200,7 @@ ${unsolvedProblems.slice(0, 10).map(p => `- ${p.title} (${p.difficulty}) [${p.ta
 
 Respond with ONLY the exact problem title, nothing else.`;
 
-    const result = await geminiModel.generateContent(prompt);
-    const suggestedTitle = result.response.text().trim();
+    const suggestedTitle = (await generateContent(prompt)).trim();
 
     const matchedProblem = unsolvedProblems.find(p =>
       p.title.toLowerCase().includes(suggestedTitle.toLowerCase()) ||
@@ -216,7 +214,6 @@ Respond with ONLY the exact problem title, nothing else.`;
     };
   } catch (error: any) {
     console.error("AI Daily Challenge error:", error);
-    // Fallback to random selection
     const randomProblem = pickRandomProblem();
     return {
       suggestion: `Today's challenge: ${randomProblem.title}`,
@@ -243,8 +240,7 @@ Provide:
 
 Keep it brief and helpful.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 // Job-related AI functions
@@ -298,8 +294,7 @@ Provide a brief analysis:
 
 Be encouraging but realistic. If limited data, acknowledge it.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function getApplicationTips(job: JobData, userProfile: UserProfile) {
@@ -321,8 +316,7 @@ Provide 4-5 specific, actionable tips for this application:
 
 Keep each tip to 1-2 sentences. Be specific to this role.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function analyzeSkillsGap(job: JobData, userProfile: UserProfile) {
@@ -347,8 +341,7 @@ Provide:
 
 Be specific and actionable.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function generateInterviewQuestions(job: JobData) {
@@ -368,8 +361,7 @@ Generate 8-10 questions across categories:
 For each question, add a brief hint on how to approach it.
 Format clearly with categories as headers.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }
 
 export async function generateCoverLetter(job: JobData, userProfile: UserProfile, additionalContext?: string) {
@@ -393,6 +385,5 @@ Write a professional, concise cover letter (200-250 words):
 Tone: Professional but personable. Indian job market context.
 Do NOT use placeholder brackets like [Your Name] - use the username provided.`;
 
-  const result = await geminiModel.generateContent(prompt);
-  return result.response.text();
+  return generateContent(prompt);
 }

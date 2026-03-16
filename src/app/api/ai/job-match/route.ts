@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+import { generateContent } from '@/lib/ai/openai';
 
 export async function POST(request: NextRequest) {
   try {
     const { jobs, userSkills } = await request.json();
-
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
     const jobSummaries = jobs.slice(0, 10).map((job: any) => ({
       title: job.title,
@@ -35,9 +31,7 @@ Please provide:
 
 Keep the response concise and practical. Use Indian context (LPA for salaries, Indian cities, etc).`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const analysis = response.text();
+    const analysis = await generateContent(prompt);
 
     return NextResponse.json({ analysis });
   } catch (error: any) {

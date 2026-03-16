@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPersonalizedRecommendations, getDailyChallenge } from "@/lib/ai/gemini";
+import { getPersonalizedRecommendations, getDailyChallenge } from "@/lib/ai/openai";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
 

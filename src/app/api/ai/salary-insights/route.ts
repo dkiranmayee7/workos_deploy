@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+import { generateContent } from '@/lib/ai/openai';
 
 export async function POST(request: NextRequest) {
   try {
     const { job } = await request.json();
-
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
     const prompt = `You are a salary and compensation expert for the Indian tech job market. Provide detailed salary insights for this position.
 
@@ -59,9 +55,7 @@ Provide detailed analysis in the following format:
 
 All amounts should be in Indian Rupees (₹) and LPA format.`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const insights = response.text();
+    const insights = await generateContent(prompt);
 
     return NextResponse.json({ insights });
   } catch (error: any) {

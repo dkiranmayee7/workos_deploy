@@ -150,7 +150,7 @@ export function AIAssistant({
                   </div>
                   <div>
                     <h2 className="font-semibold text-gray-900">AI Assistant</h2>
-                    <p className="text-xs text-gray-500">Powered by Gemini</p>
+                    <p className="text-xs text-gray-500">Powered by OpenAI</p>
                   </div>
                 </div>
                 <button

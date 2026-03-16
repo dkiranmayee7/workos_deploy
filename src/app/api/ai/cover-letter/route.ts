@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+import { generateContent } from '@/lib/ai/openai';
 
 export async function POST(request: NextRequest) {
   try {
     const { job, userSkills } = await request.json();
-
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
     const prompt = `You are an expert cover letter writer specializing in the Indian job market. Generate a professional cover letter for this job application.
 
@@ -32,9 +28,7 @@ ${userSkills?.length > 0 ? userSkills.join(', ') : 'General software engineering
 
 Generate only the cover letter content, ready to be customized with the candidate's name.`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const coverLetter = response.text();
+    const coverLetter = await generateContent(prompt);
 
     return NextResponse.json({ coverLetter });
   } catch (error: any) {

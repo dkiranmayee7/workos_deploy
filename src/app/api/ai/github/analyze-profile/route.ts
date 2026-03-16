@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth/session';
-import { geminiModel } from '@/lib/ai/gemini';
+import { generateContent } from '@/lib/ai/openai';
 
 interface Repo {
   repoName: string;
@@ -69,8 +69,7 @@ Be specific and constructive. Focus on:
 
 Return ONLY valid JSON, no markdown or explanation.`;
 
-    const result = await geminiModel.generateContent(prompt);
-    const responseText = result.response.text();
+    const responseText = await generateContent(prompt);
 
     // Parse the JSON response
     let analysis;

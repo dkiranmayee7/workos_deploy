@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+import { generateContent } from '@/lib/ai/openai';
 
 export async function POST(request: NextRequest) {
   try {
     const { job } = await request.json();
-
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
     const prompt = `You are an expert technical interviewer in India. Generate comprehensive interview preparation material for this job.
 
@@ -49,9 +45,7 @@ Common HR/behavioral questions asked in Indian tech companies like:
 
 Keep responses practical and India-specific.`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const questions = response.text();
+    const questions = await generateContent(prompt);
 
     return NextResponse.json({ questions });
   } catch (error: any) {

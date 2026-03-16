@@ -1,46 +1,49 @@
-const JUDGE0_API_URL = process.env.JUDGE0_API_URL || 'http://localhost:2358';
+const PISTON_API_URL = process.env.PISTON_API_URL || 'http://localhost:2000';
 
-interface Judge0SubmissionRequest {
-  source_code: string;
-  language_id: number;
+interface PistonExecuteRequest {
+  language: string;
+  version: string;
+  files: { content: string }[];
   stdin?: string;
-  expected_output?: string;
-  cpu_time_limit?: number;
-  memory_limit?: number;
+  args?: string[];
+  compile_timeout?: number;
+  run_timeout?: number;
 }
 
-interface Judge0SubmissionResponse {
-  token: string;
-}
-
-interface Judge0ResultResponse {
-  stdout: string | null;
-  stderr: string | null;
-  compile_output: string | null;
-  message: string | null;
-  status: {
-    id: number;
-    description: string;
+interface PistonExecuteResponse {
+  language: string;
+  version: string;
+  run: {
+    stdout: string;
+    stderr: string;
+    code: number;
+    signal: string | null;
+    output: string;
   };
-  time: string | null;
-  memory: number | null;
+  compile?: {
+    stdout: string;
+    stderr: string;
+    code: number;
+    signal: string | null;
+    output: string;
+  };
 }
 
-// Judge0 language IDs
-const languageMap: Record<string, number> = {
-  JAVASCRIPT: 63, // JavaScript (Node.js 12.14.0)
-  PYTHON: 71,     // Python (3.8.1)
-  JAVA: 62,       // Java (OpenJDK 13.0.1)
-  CPP: 54,        // C++ (GCC 9.2.0)
-  C: 50,          // C (GCC 9.2.0)
-  TYPESCRIPT: 74, // TypeScript (3.7.4)
-  GO: 60,         // Go (1.13.5)
-  RUST: 73,       // Rust (1.40.0)
-  RUBY: 72,       // Ruby (2.7.0)
-  PHP: 68,        // PHP (7.4.1)
-  CSHARP: 51,     // C# (Mono 6.6.0.161)
-  KOTLIN: 78,     // Kotlin (1.3.70)
-  SWIFT: 83,      // Swift (5.2.3)
+// Piston language identifiers
+const languageMap: Record<string, string> = {
+  JAVASCRIPT: 'javascript',
+  PYTHON: 'python',
+  JAVA: 'java',
+  CPP: 'c++',
+  C: 'c',
+  TYPESCRIPT: 'typescript',
+  GO: 'go',
+  RUST: 'rust',
+  RUBY: 'ruby',
+  PHP: 'php',
+  CSHARP: 'csharp',
+  KOTLIN: 'kotlin',
+  SWIFT: 'swift',
 };
 
 // Extract the function name from the code
@@ -91,7 +94,11 @@ function wrapCode(code: string, language: string, input: string): string {
 
 // Auto-generated test runner
 const result = ${funcName}(${args});
-console.log(JSON.stringify(result));`;
+if (typeof result === 'string') {
+  console.log(result);
+} else {
+  console.log(JSON.stringify(result));
+}`;
   } else if (language === 'PYTHON') {
     const args = inputLines.map(line => line).join(', ');
 
@@ -105,6 +112,8 @@ if isinstance(result, bool):
     print(str(result).lower())
 elif result is None:
     print("null")
+elif isinstance(result, str):
+    print(result)
 else:
     print(json.dumps(result))`;
   } else if (language === 'JAVA') {
@@ -114,55 +123,31 @@ else:
   return code;
 }
 
-// Poll for submission result
-async function pollForResult(token: string, maxAttempts: number = 20): Promise<Judge0ResultResponse> {
-  for (let i = 0; i < maxAttempts; i++) {
-    const response = await fetch(
-      `${JUDGE0_API_URL}/submissions/${token}?base64_encoded=false&fields=stdout,stderr,compile_output,message,status,time,memory`
-    );
-
-    if (!response.ok) {
-      throw new Error(`Judge0 API error: ${response.statusText}`);
-    }
-
-    const result: Judge0ResultResponse = await response.json();
-
-    // Status IDs: 1 = In Queue, 2 = Processing
-    if (result.status.id > 2) {
-      return result;
-    }
-
-    // Wait before polling again
-    await new Promise(resolve => setTimeout(resolve, 100));
-  }
-
-  throw new Error('Execution timed out waiting for result');
-}
-
 export async function executeCode(
   code: string,
   language: string,
   input: string = ''
 ): Promise<{ success: boolean; output: string; error?: string; runtime?: number; memory?: number }> {
   try {
-    const languageId = languageMap[language];
-    if (!languageId) {
+    const pistonLang = languageMap[language];
+    if (!pistonLang) {
       throw new Error(`Unsupported language: ${language}`);
     }
 
     const wrappedCode = wrapCode(code, language, input);
 
-    const requestBody: Judge0SubmissionRequest = {
-      source_code: wrappedCode,
-      language_id: languageId,
+    const requestBody: PistonExecuteRequest = {
+      language: pistonLang,
+      version: '*',
+      files: [{ content: wrappedCode }],
       stdin: '',
-      cpu_time_limit: 5,
-      memory_limit: 128000,
+      compile_timeout: 3000,
+      run_timeout: 3000,
     };
 
     const startTime = Date.now();
 
-    const submitResponse = await fetch(`${JUDGE0_API_URL}/submissions?base64_encoded=false&wait=false`, {
+    const response = await fetch(`${PISTON_API_URL}/api/v2/execute`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -170,73 +155,38 @@ export async function executeCode(
       body: JSON.stringify(requestBody),
     });
 
-    if (!submitResponse.ok) {
-      const errorText = await submitResponse.text();
-      throw new Error(`Judge0 API error: ${submitResponse.statusText} - ${errorText}`);
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Piston API error: ${response.statusText} - ${errorText}`);
     }
 
-    const submitResult: Judge0SubmissionResponse = await submitResponse.json();
-    const result = await pollForResult(submitResult.token);
+    const result: PistonExecuteResponse = await response.json();
     const runtime = Date.now() - startTime;
 
-    // Judge0 Status IDs:
-    // 3 = Accepted
-    // 4 = Wrong Answer
-    // 5 = Time Limit Exceeded
-    // 6 = Compilation Error
-    // 7-12 = Runtime Errors
-    // 13 = Internal Error
-    // 14 = Exec Format Error
-
-    if (result.status.id === 6) {
-      // Compilation error
+    // Check for compilation errors
+    if (result.compile && result.compile.code !== 0) {
       return {
         success: false,
         output: '',
-        error: result.compile_output || 'Compilation failed',
+        error: result.compile.stderr || result.compile.output || 'Compilation failed',
         runtime,
-        memory: result.memory || undefined,
       };
     }
 
-    if (result.status.id === 5) {
-      // Time limit exceeded
+    // Check for runtime errors
+    if (result.run.code !== 0 || result.run.signal) {
       return {
         success: false,
-        output: '',
-        error: 'Time limit exceeded',
+        output: result.run.stdout?.trim() || '',
+        error: result.run.stderr || result.run.output || 'Runtime error',
         runtime,
-        memory: result.memory || undefined,
-      };
-    }
-
-    if (result.status.id >= 7 && result.status.id <= 12) {
-      // Runtime error
-      return {
-        success: false,
-        output: result.stdout?.trim() || '',
-        error: result.stderr || result.message || result.status.description,
-        runtime,
-        memory: result.memory || undefined,
-      };
-    }
-
-    if (result.status.id !== 3) {
-      // Other error
-      return {
-        success: false,
-        output: result.stdout?.trim() || '',
-        error: result.stderr || result.message || result.status.description,
-        runtime,
-        memory: result.memory || undefined,
       };
     }
 
     return {
       success: true,
-      output: result.stdout?.trim() || '',
-      runtime: result.time ? parseFloat(result.time) * 1000 : runtime,
-      memory: result.memory || undefined,
+      output: result.run.stdout?.trim() || '',
+      runtime,
     };
   } catch (error: any) {
     console.error('Code execution error:', error);

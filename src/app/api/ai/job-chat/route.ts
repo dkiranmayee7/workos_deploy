@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { GoogleGenerativeAI } from '@google/generative-ai';
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+import { generateContent } from '@/lib/ai/openai';
 
 export async function POST(request: NextRequest) {
   try {
     const { message, context } = await request.json();
-
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
     const jobContext = context.jobs?.map((j: any) => `${j.title} at ${j.companyName} (${j.location})`).join('\n') || 'No jobs loaded';
     const selectedJobContext = context.selectedJob
@@ -36,9 +32,7 @@ ${message}
 
 Respond naturally and helpfully:`;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const aiResponse = response.text();
+    const aiResponse = await generateContent(prompt);
 
     return NextResponse.json({ response: aiResponse });
   } catch (error: any) {

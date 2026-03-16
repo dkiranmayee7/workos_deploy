@@ -9,7 +9,7 @@ import {
   generateCoverLetter,
   UserProfile,
   JobData,
-} from "@/lib/ai/gemini";
+} from "@/lib/ai/openai";
 
 async function getUserProfile(userId: string, username: string): Promise<UserProfile | null> {
   // Try by userId first, then fallback to username (handles db reset cases)

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth/session';
-import { geminiModel } from '@/lib/ai/gemini';
+import { generateContent } from '@/lib/ai/openai';
 
 type SkillLevel = 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' | 'EXPERT';
 
@@ -59,8 +59,7 @@ Based on this score, provide a brief (2-3 sentences) personalized message:
 
 Keep it concise and motivating.`;
 
-      const result = await geminiModel.generateContent(prompt);
-      aiFeedback = result.response.text();
+      aiFeedback = await generateContent(prompt);
     } catch (aiError) {
       console.error('AI feedback error:', aiError);
     }

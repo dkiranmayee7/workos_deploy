@@ -1,5 +1,5 @@
 export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD';
-export type Language = 'JAVASCRIPT' | 'PYTHON' | 'JAVA';
+export type Language = 'JAVASCRIPT' | 'PYTHON' | 'JAVA' | 'C' | 'CPP';
 export type Status = 'ACCEPTED' | 'WRONG_ANSWER' | 'RUNTIME_ERROR' | 'TIME_LIMIT';
 
 export interface Problem {
@@ -28,6 +28,8 @@ export interface StarterCode {
   javascript: string;
   python: string;
   java: string;
+  c?: string;
+  cpp?: string;
 }
 
 export interface TestCase {

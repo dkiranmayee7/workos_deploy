@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { explainApproach } from "@/lib/ai/gemini";
+import { explainApproach } from "@/lib/ai/openai";
 
 export async function POST(req: NextRequest) {
   try {

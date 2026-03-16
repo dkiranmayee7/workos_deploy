@@ -484,7 +484,7 @@ export default function JobDetailPage() {
                   </div>
                   <div>
                     <h2 className="font-semibold text-gray-900">AI Career Assistant</h2>
-                    <p className="text-xs text-gray-500">Powered by Gemini</p>
+                    <p className="text-xs text-gray-500">Powered by OpenAI</p>
                   </div>
                 </div>
                 <button onClick={() => setIsAIOpen(false)} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
