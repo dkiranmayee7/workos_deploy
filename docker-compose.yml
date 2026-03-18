@@ -14,74 +14,19 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-  # Judge0 Code Execution Engine
-  judge0-server:
-    image: judge0/judge0:1.13.1
-    container_name: workos-judge0
+  # Piston Code Execution Engine
+  piston:
+    image: ghcr.io/engineer-man/piston
+    container_name: workos-piston
     restart: always
+    privileged: true
     ports:
-      - "2358:2358"
-    privileged: true
-    environment:
-      - REDIS_HOST=judge0-redis
-      - REDIS_PORT=6379
-      - POSTGRES_HOST=judge0-db
-      - POSTGRES_PORT=5432
-      - POSTGRES_DB=judge0
-      - POSTGRES_USER=judge0
-      - POSTGRES_PASSWORD=judge0password
-      - RAILS_MAX_THREADS=5
-      - RAILS_ENV=production
-      - DISABLE_DATABASE_ENVIRONMENT_CHECK=1
-      - AUTHN_HEADER=X-Auth-Token
-      - AUTHN_TOKEN=
-      - AUTHZ_HEADER=X-Auth-Token
-      - AUTHZ_TOKEN=
-    depends_on:
-      - judge0-db
-      - judge0-redis
-
-  judge0-workers:
-    image: judge0/judge0:1.13.1
-    container_name: workos-judge0-workers
-    restart: always
-    privileged: true
-    command: ["./scripts/workers"]
-    environment:
-      - REDIS_HOST=judge0-redis
-      - REDIS_PORT=6379
-      - POSTGRES_HOST=judge0-db
-      - POSTGRES_PORT=5432
-      - POSTGRES_DB=judge0
-      - POSTGRES_USER=judge0
-      - POSTGRES_PASSWORD=judge0password
-      - RAILS_MAX_THREADS=5
-      - RAILS_ENV=production
-      - DISABLE_DATABASE_ENVIRONMENT_CHECK=1
-    depends_on:
-      - judge0-db
-      - judge0-redis
-
-  judge0-db:
-    image: postgres:16-alpine
-    container_name: workos-judge0-db
-    restart: always
-    environment:
-      POSTGRES_USER: judge0
-      POSTGRES_PASSWORD: judge0password
-      POSTGRES_DB: judge0
+      - "2000:2000"
     volumes:
-      - judge0_postgres_data:/var/lib/postgresql/data
-
-  judge0-redis:
-    image: redis:7-alpine
-    container_name: workos-judge0-redis
-    restart: always
-    command: redis-server --appendonly yes
-    volumes:
-      - judge0_redis_data:/data
+      - piston_packages:/piston/packages
+    tmpfs:
+      - /tmp:exec
 
 volumes:
   postgres_data:
-  judge0_postgres_data:
-  judge0_redis_data:
+  piston_packages:
