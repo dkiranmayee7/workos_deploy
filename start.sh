@@ -15,7 +15,7 @@ echo "Piston API is ready!"
 
 # Install language runtimes via API
 echo "Installing language runtimes in Piston..."
-languages=("node" "python" "java" )
+languages=("node" "python" "java" "gcc" "typescript" "go" "rust" "ruby" "php" "mono" "kotlin" "swift")
 
 for lang in "${languages[@]}"; do
   echo "Installing $lang..."
@@ -28,7 +28,7 @@ curl -s http://localhost:2000/api/v2/runtimes | jq -r '.[].language' 2>/dev/null
 # Install npm dependencies if needed
 if [ ! -d "node_modules" ]; then
   echo "Installing npm dependencies..."
-  pnpm install
+  npm install
 fi
 
 # Kill any existing Next.js process
