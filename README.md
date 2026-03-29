@@ -1,4 +1,4 @@
-# CodeMaster - DSA Platform + GitHub Integration + Job Board
+# CodeMasterr - DSA Platform + GitHub Integration + Job Board
 
 A full-stack Next.js application combining DSA problem solving, GitHub integration, and job postings.
 
