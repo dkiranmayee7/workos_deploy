@@ -60,8 +60,18 @@ function extractFunctionName(code: string, language: string): string | null {
     match = code.match(/public\s+\S+\s+(\w+)\s*\(/);
     return match ? match[1] : null;
   } else if (language === 'CPP' || language === 'C') {
-    match = code.match(/(?:int|void|string|bool|double|float|char)\s+(\w+)\s*\(/);
-    return match ? match[1] : null;
+    // Match any return type (including pointers like int**, char*, struct Type*, etc.)
+    // Find all functions, then filter out common helper function names
+    const allMatches = Array.from(code.matchAll(/(?:int|void|string|bool|double|float|char|long|short|struct\s+\w+)[\s*]+(\w+)\s*\(/g));
+
+    if (allMatches.length === 0) return null;
+
+    // Filter out common helper function names
+    const helpers = ['cmp', 'compare', 'comparator', 'helper', 'swap', 'min', 'max'];
+    const filtered = allMatches.filter(m => !helpers.includes(m[1].toLowerCase()));
+
+    // Return the first non-helper function, or the first function if all are helpers
+    return filtered.length > 0 ? filtered[0][1] : allMatches[0][1];
   } else if (language === 'GO') {
     match = code.match(/func\s+(\w+)\s*\(/);
     return match ? match[1] : null;
@@ -117,7 +127,121 @@ elif isinstance(result, str):
 else:
     print(json.dumps(result))`;
   } else if (language === 'JAVA') {
-    return code;
+    // If code already has a class definition, don't wrap it
+    if (code.includes('class ') && code.includes('{')) {
+      return code;
+    }
+
+    // Extract import statements (if any)
+    const importMatches = code.match(/^import\s+.*;$/gm) || [];
+    const imports = importMatches.join('\n');
+
+    // Remove imports from the code to avoid duplication
+    const codeWithoutImports = code.replace(/^import\s+.*;$\n?/gm, '').trim();
+
+    // Extract return type from method signature
+    const returnTypeMatch = codeWithoutImports.match(/public\s+(\S+)\s+\w+\s*\(/);
+    const returnType = returnTypeMatch ? returnTypeMatch[1] : 'int';
+
+    const args = inputLines.join(', ');
+
+    return `${imports}${imports ? '\n\n' : ''}public class Solution {
+    ${codeWithoutImports}
+
+    // Auto-generated test runner
+    public static void main(String[] args) {
+        Solution solution = new Solution();
+        ${returnType} result = solution.${funcName}(${args});
+        System.out.println(result);
+    }
+}`;
+  } else if (language === 'C') {
+    // If code already has both includes AND main function, don't wrap it
+    if (code.includes('#include') && code.includes('int main(')) {
+      return code;
+    }
+
+    // Check if function signature is too complex for auto-wrapping
+    // Complex signatures have: pointers to pointers, multiple pointer params, or >2 parameters
+    const hasComplexSignature = /\*\*|\*[^,)]*,\s*\w+\*/.test(code) ||
+                                (code.match(/,/g) || []).length > 1;
+
+    if (hasComplexSignature) {
+      // For complex functions, just return the code as-is
+      // User needs to provide their own main() function
+      return code;
+    }
+
+    // Extract existing includes (if any)
+    const includeMatches = code.match(/^#include\s+<[^>]+>$/gm) || [];
+    const includes = includeMatches.join('\n');
+
+    // Remove includes from the code to avoid duplication
+    const codeWithoutIncludes = code.replace(/^#include\s+<[^>]+>$\n?/gm, '').trim();
+
+    // Extract return type from function signature
+    const returnTypeMatch = codeWithoutIncludes.match(/(int|void|float|double|char|long)\s+\w+\s*\(/);
+    const returnType = returnTypeMatch ? returnTypeMatch[1] : 'int';
+
+    const args = inputLines.join(', ');
+
+    // Add stdio.h if not already included
+    const needsStdio = !includes.includes('stdio.h');
+    const allIncludes = needsStdio ? `#include <stdio.h>\n${includes}` : includes;
+
+    return `${allIncludes}
+
+${codeWithoutIncludes}
+
+// Auto-generated test runner
+int main() {
+    ${returnType === 'void' ? `${funcName}(${args});` : `${returnType} result = ${funcName}(${args});
+    printf("%${returnType === 'int' || returnType === 'long' ? 'd' : returnType === 'float' || returnType === 'double' ? 'f' : 'c'}\\n", result);`}
+    return 0;
+}`;
+  } else if (language === 'CPP') {
+    // If code already has both includes AND main function, don't wrap it
+    if (code.includes('#include') && code.includes('int main(')) {
+      return code;
+    }
+
+    // Check if function signature is too complex for auto-wrapping
+    const hasComplexSignature = /\*\*|\*[^,)]*,\s*\w+\*/.test(code) ||
+                                (code.match(/,/g) || []).length > 1;
+
+    if (hasComplexSignature) {
+      // For complex functions, just return the code as-is
+      return code;
+    }
+
+    // Extract existing includes (if any)
+    const includeMatches = code.match(/^#include\s+<[^>]+>$/gm) || [];
+    const includes = includeMatches.join('\n');
+
+    // Remove includes from the code to avoid duplication
+    const codeWithoutIncludes = code.replace(/^#include\s+<[^>]+>$\n?/gm, '').trim();
+
+    // Extract return type from function signature
+    const returnTypeMatch = codeWithoutIncludes.match(/(int|void|float|double|char|long|string|bool)\s+\w+\s*\(/);
+    const returnType = returnTypeMatch ? returnTypeMatch[1] : 'int';
+
+    const args = inputLines.join(', ');
+
+    // Add iostream if not already included
+    const needsIostream = !includes.includes('iostream');
+    const allIncludes = needsIostream ? `#include <iostream>\n${includes}` : includes;
+    const needsUsing = needsIostream && !code.includes('using namespace std');
+
+    return `${allIncludes}
+${needsUsing ? 'using namespace std;\n' : ''}
+${codeWithoutIncludes}
+
+// Auto-generated test runner
+int main() {
+    ${returnType === 'void' ? `${funcName}(${args});` : `${returnType} result = ${funcName}(${args});
+    cout << result << endl;`}
+    return 0;
+}`;
   }
 
   return code;

@@ -54,6 +54,12 @@ This is a great first problem to get familiar with the coding environment!`,
         java: `public int add(int a, int b) {
     // Return the sum of a and b
 }`,
+        c: `int add(int a, int b) {
+    // Return the sum of a and b
+}`,
+        cpp: `int add(int a, int b) {
+    // Return the sum of a and b
+}`,
       },
       testCases: [
         { input: "2\n3", expectedOutput: "5", isHidden: false },
@@ -90,6 +96,12 @@ This is a great first problem to get familiar with the coding environment!`,
         java: `public int subtract(int a, int b) {
     // Return a minus b
 }`,
+        c: `int subtract(int a, int b) {
+    // Return a minus b
+}`,
+        cpp: `int subtract(int a, int b) {
+    // Return a minus b
+}`,
       },
       testCases: [
         { input: "5\n3", expectedOutput: "2", isHidden: false },
@@ -124,6 +136,12 @@ This is a great first problem to get familiar with the coding environment!`,
     # Return a times b
     pass`,
         java: `public int multiply(int a, int b) {
+    // Return a times b
+}`,
+        c: `int multiply(int a, int b) {
+    // Return a times b
+}`,
+        cpp: `int multiply(int a, int b) {
     // Return a times b
 }`,
       },
@@ -172,6 +190,14 @@ Return the integer part of the division (floor division). If the divisor is 0, r
     // Return a divided by b (integer division)
     // Return 0 if b is 0
 }`,
+        c: `int divide(int a, int b) {
+    // Return a divided by b (integer division)
+    // Return 0 if b is 0
+}`,
+        cpp: `int divide(int a, int b) {
+    // Return a divided by b (integer division)
+    // Return 0 if b is 0
+}`,
       },
       testCases: [
         { input: "10\n2", expectedOutput: "5", isHidden: false },
@@ -207,6 +233,12 @@ Return the integer part of the division (floor division). If the divisor is 0, r
     # Return the larger number
     pass`,
         java: `public int findMax(int a, int b) {
+    // Return the larger number
+}`,
+        c: `int findMax(int a, int b) {
+    // Return the larger number
+}`,
+        cpp: `int findMax(int a, int b) {
     // Return the larger number
 }`,
       },
@@ -247,6 +279,31 @@ Return "even" if the number is even, "odd" if it's odd.`,
         java: `public String checkEvenOdd(int n) {
     // Return "even" or "odd"
 }`,
+        c: `#include <stdio.h>
+
+char* checkEvenOdd(int n) {
+    // Return "even" or "odd"
+}
+
+int main() {
+    // TODO: Parse input number from stdin
+    // TODO: Call checkEvenOdd function
+    // TODO: Print result: "even" or "odd"
+    return 0;
+}`,
+        cpp: `#include <iostream>
+using namespace std;
+
+char* checkEvenOdd(int n) {
+    // Return "even" or "odd"
+}
+
+int main() {
+    // TODO: Parse input number from stdin
+    // TODO: Call checkEvenOdd function
+    // TODO: Print result: "even" or "odd"
+    return 0;
+}`,
       },
       testCases: [
         { input: "4", expectedOutput: "even", isHidden: false },
@@ -281,6 +338,12 @@ Return "even" if the number is even, "odd" if it's odd.`,
     # Return the sum of all numbers in the array
     pass`,
         java: `public int sumArray(int[] nums) {
+    // Return the sum of all numbers in the array
+}`,
+        c: `int sumArray(int* nums, int numsSize) {
+    // Return the sum of all numbers in the array
+}`,
+        cpp: `int sumArray(int* nums, int numsSize) {
     // Return the sum of all numbers in the array
 }`,
       },
@@ -321,6 +384,12 @@ Return "even" if the number is even, "odd" if it's odd.`,
         java: `public int countLength(int[] arr) {
     // Return the number of elements
 }`,
+        c: `int countLength(int* arr, int arrSize) {
+    // Return the number of elements
+}`,
+        cpp: `int countLength(int* arr, int arrSize) {
+    // Return the number of elements
+}`,
       },
       testCases: [
         { input: "[1,2,3]", expectedOutput: "3", isHidden: false },
@@ -356,6 +425,33 @@ Return "even" if the number is even, "odd" if it's odd.`,
     pass`,
         java: `public String reverseStr(String s) {
     // Return the reversed string
+}`,
+        c: `#include <stdio.h>
+#include <string.h>
+
+char* reverseStr(char* s) {
+    // Return the reversed string
+}
+
+int main() {
+    // TODO: Parse input string from stdin
+    // TODO: Call reverseStr function
+    // TODO: Print reversed string
+    return 0;
+}`,
+        cpp: `#include <iostream>
+#include <string>
+using namespace std;
+
+char* reverseStr(char* s) {
+    // Return the reversed string
+}
+
+int main() {
+    // TODO: Parse input string from stdin
+    // TODO: Call reverseStr function
+    // TODO: Print reversed string
+    return 0;
 }`,
       },
       testCases: [
@@ -402,6 +498,34 @@ Return "even" if the number is even, "odd" if it's odd.`,
         java: `public String fizzBuzz(int n) {
     // Return "Fizz", "Buzz", "FizzBuzz", or the number as string
 }`,
+        c: `#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char* fizzBuzz(int n) {
+    // Return "Fizz", "Buzz", "FizzBuzz", or the number as string
+}
+
+int main() {
+    // TODO: Parse input number from stdin
+    // TODO: Call fizzBuzz function
+    // TODO: Print result: "Fizz", "Buzz", "FizzBuzz", or the number as a string
+    return 0;
+}`,
+        cpp: `#include <iostream>
+#include <string>
+using namespace std;
+
+char* fizzBuzz(int n) {
+    // Return "Fizz", "Buzz", "FizzBuzz", or the number as string
+}
+
+int main() {
+    // TODO: Parse input number from stdin
+    // TODO: Call fizzBuzz function
+    // TODO: Print result: "Fizz", "Buzz", "FizzBuzz", or the number as a string
+    return 0;
+}`,
       },
       testCases: [
         { input: "3", expectedOutput: "Fizz", isHidden: false },
@@ -441,6 +565,12 @@ Factorial of n (written as n!) is the product of all positive integers less than
     # Return n!
     pass`,
         java: `public int factorial(int n) {
+    // Return n!
+}`,
+        c: `int factorial(int n) {
+    // Return n!
+}`,
+        cpp: `int factorial(int n) {
     // Return n!
 }`,
       },
@@ -485,6 +615,35 @@ You can return the answer in any order.`,
         java: `public int[] twoSum(int[] nums, int target) {
     // Your code here
 }`,
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
+    // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,3])
+    // TODO: Parse target from stdin
+    // TODO: Call twoSum function
+    // TODO: Print result in JSON format: [index1, index2]
+    return 0;
+}`,
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
+    // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,3])
+    // TODO: Parse target from stdin
+    // TODO: Call twoSum function
+    // TODO: Print result in JSON format: [index1, index2]
+    return 0;
+}`,
       },
       testCases: [
         { input: "[2,7,11,15]\n9", expectedOutput: "[0,1]", isHidden: false },
@@ -517,6 +676,12 @@ You must do this by modifying the input array in-place with O(1) extra memory.`,
     # Your code here
     pass`,
         java: `public void reverseString(char[] s) {
+    // Your code here
+}`,
+        c: `void reverseString(char* s, int sSize) {
+    // Your code here
+}`,
+        cpp: `void reverseString(char* s, int sSize) {
     // Your code here
 }`,
       },
@@ -566,6 +731,12 @@ Given a string \`s\`, return \`true\` if it is a palindrome, or \`false\` otherw
         java: `public boolean isPalindrome(String s) {
     // Your code here
 }`,
+        c: `bool isPalindrome(char* s) {
+    // Your code here
+}`,
+        cpp: `bool isPalindrome(char* s) {
+    // Your code here
+}`,
       },
       testCases: [
         {
@@ -606,6 +777,12 @@ A **subarray** is a contiguous non-empty sequence of elements within an array.`,
     # Your code here
     pass`,
         java: `public int maxSubArray(int[] nums) {
+    // Your code here
+}`,
+        c: `int maxSubArray(int* nums, int numsSize) {
+    // Your code here
+}`,
+        cpp: `int maxSubArray(int* nums, int numsSize) {
     // Your code here
 }`,
       },
@@ -653,6 +830,12 @@ You must write an algorithm with \`O(log n)\` runtime complexity.`,
         java: `public int search(int[] nums, int target) {
     // Your code here
 }`,
+        c: `int search(int* nums, int numsSize, int target) {
+    // Your code here
+}`,
+        cpp: `int search(int* nums, int numsSize, int target) {
+    // Your code here
+}`,
       },
       testCases: [
         { input: "[-1,0,3,5,9,12]\n9", expectedOutput: "4", isHidden: false },
@@ -687,6 +870,12 @@ Return the head of the merged linked list.`,
     # Your code here
     pass`,
         java: `public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+    // Your code here
+}`,
+        c: `struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
+    // Your code here
+}`,
+        cpp: `struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
     // Your code here
 }`,
       },
@@ -740,6 +929,12 @@ An input string is valid if:
         java: `public boolean isValid(String s) {
     // Your code here
 }`,
+        c: `bool isValid(char* s) {
+    // Your code here
+}`,
+        cpp: `bool isValid(char* s) {
+    // Your code here
+}`,
       },
       testCases: [
         { input: "()", expectedOutput: "true", isHidden: false },
@@ -779,6 +974,12 @@ A **substring** is a contiguous non-empty sequence of characters within a string
         java: `public int lengthOfLongestSubstring(String s) {
     // Your code here
 }`,
+        c: `int lengthOfLongestSubstring(char* s) {
+    // Your code here
+}`,
+        cpp: `int lengthOfLongestSubstring(char* s) {
+    // Your code here
+}`,
       },
       testCases: [
         { input: "abcabcbb", expectedOutput: "3", isHidden: false },
@@ -814,6 +1015,12 @@ Return the maximum amount of water a container can store.`,
     # Your code here
     pass`,
         java: `public int maxArea(int[] height) {
+    // Your code here
+}`,
+        c: `int maxArea(int* height, int heightSize) {
+    // Your code here
+}`,
+        cpp: `int maxArea(int* height, int heightSize) {
     // Your code here
 }`,
       },
@@ -852,6 +1059,12 @@ Each time you can either climb 1 or 2 steps. In how many distinct ways can you c
     # Your code here
     pass`,
         java: `public int climbStairs(int n) {
+    // Your code here
+}`,
+        c: `int climbStairs(int n) {
+    // Your code here
+}`,
+        cpp: `int climbStairs(int n) {
     // Your code here
 }`,
       },
@@ -895,6 +1108,12 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
         java: `public int maxProfit(int[] prices) {
     // Your code here
 }`,
+        c: `int maxProfit(int* prices, int pricesSize) {
+    // Your code here
+}`,
+        cpp: `int maxProfit(int* prices, int pricesSize) {
+    // Your code here
+}`,
       },
       testCases: [
         { input: "[7,1,5,3,6,4]", expectedOutput: "5", isHidden: false },
@@ -927,6 +1146,35 @@ Notice that the solution set must not contain duplicate triplets.`,
     pass`,
         java: `public List<List<Integer>> threeSum(int[] nums) {
     // Your code here
+}`,
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes) {
+    // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [-1,0,1,2,-1,-4])
+    // TODO: Call threeSum function
+    // TODO: Print result in JSON format: [[-1,-1,2],[-1,0,1]]
+    // Each triplet should be printed as an array within the main array
+    return 0;
+}`,
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes) {
+    // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [-1,0,1,2,-1,-4])
+    // TODO: Call threeSum function
+    // TODO: Print result in JSON format: [[-1,-1,2],[-1,0,1]]
+    // Each triplet should be printed as an array within the main array
+    return 0;
 }`,
       },
       testCases: [
@@ -975,6 +1223,12 @@ A **valid BST** is defined as follows:
         java: `public boolean isValidBST(TreeNode root) {
     // Your code here
 }`,
+        c: `bool isValidBST(struct TreeNode* root) {
+    // Your code here
+}`,
+        cpp: `bool isValidBST(struct TreeNode* root) {
+    // Your code here
+}`,
       },
       testCases: [
         { input: "[2,1,3]", expectedOutput: "true", isHidden: false },
@@ -1020,6 +1274,12 @@ You may assume that you have an infinite number of each kind of coin.`,
         java: `public int coinChange(int[] coins, int amount) {
     // Your code here
 }`,
+        c: `int coinChange(int* coins, int coinsSize, int amount) {
+    // Your code here
+}`,
+        cpp: `int coinChange(int* coins, int coinsSize, int amount) {
+    // Your code here
+}`,
       },
       testCases: [
         { input: "[1,2,5]\n11", expectedOutput: "3", isHidden: false },
@@ -1050,6 +1310,12 @@ You may assume that you have an infinite number of each kind of coin.`,
     # Your code here
     pass`,
         java: `public int trap(int[] height) {
+    // Your code here
+}`,
+        c: `int trap(int* height, int heightSize) {
+    // Your code here
+}`,
+        cpp: `int trap(int* height, int heightSize) {
     // Your code here
 }`,
       },
