@@ -132,6 +132,18 @@ else:
       return code;
     }
 
+    // Check if method signature is too complex for auto-wrapping
+    // Complex signatures have: array parameters (int[], String[]), List/Collection types, or >2 parameters
+    const hasComplexSignature = /\[\]/.test(code) || // Has array parameter
+                                /List<|ArrayList<|Collection<|Map<|Set</.test(code) || // Has collection types
+                                (code.match(/,/g) || []).length > 1; // Has >2 parameters
+
+    if (hasComplexSignature) {
+      // For complex methods, just return the code as-is
+      // User needs to provide their own complete solution with main()
+      return code;
+    }
+
     // Extract import statements (if any)
     const importMatches = code.match(/^import\s+.*;$/gm) || [];
     const imports = importMatches.join('\n');
@@ -162,9 +174,10 @@ else:
     }
 
     // Check if function signature is too complex for auto-wrapping
-    // Complex signatures have: pointers to pointers, multiple pointer params, or >2 parameters
-    const hasComplexSignature = /\*\*|\*[^,)]*,\s*\w+\*/.test(code) ||
-                                (code.match(/,/g) || []).length > 1;
+    // Complex signatures have: any pointer params (arrays), pointers to pointers, or returnSize params
+    const hasComplexSignature = /\*[^)]*\)/.test(code) || // Has any pointer parameter
+                                /returnSize|returnColumnSizes/.test(code) || // Has output size params
+                                (code.match(/,/g) || []).length > 1; // Has >2 parameters
 
     if (hasComplexSignature) {
       // For complex functions, just return the code as-is
@@ -206,8 +219,10 @@ int main() {
     }
 
     // Check if function signature is too complex for auto-wrapping
-    const hasComplexSignature = /\*\*|\*[^,)]*,\s*\w+\*/.test(code) ||
-                                (code.match(/,/g) || []).length > 1;
+    // Complex signatures have: any pointer params (arrays), pointers to pointers, or returnSize params
+    const hasComplexSignature = /\*[^)]*\)/.test(code) || // Has any pointer parameter
+                                /returnSize|returnColumnSizes/.test(code) || // Has output size params
+                                (code.match(/,/g) || []).length > 1; // Has >2 parameters
 
     if (hasComplexSignature) {
       // For complex functions, just return the code as-is
@@ -260,11 +275,23 @@ export async function executeCode(
 
     const wrappedCode = wrapCode(code, language, input);
 
+    // Check if code has its own main function (complete program)
+    // If so, pass input via stdin instead of wrapping it
+    const hasCppMain = (language === 'C' || language === 'CPP') &&
+                       code.includes('int main(') &&
+                       (code.includes('scanf') || code.includes('fgets') || code.includes('cin'));
+
+    const hasJavaMain = language === 'JAVA' &&
+                        code.includes('public static void main(') &&
+                        (code.includes('Scanner') || code.includes('BufferedReader') || code.includes('System.in'));
+
+    const hasOwnMain = hasCppMain || hasJavaMain;
+
     const requestBody: PistonExecuteRequest = {
       language: pistonLang,
       version: '*',
       files: [{ content: wrappedCode }],
-      stdin: '',
+      stdin: hasOwnMain ? input : '',
       compile_timeout: 3000,
       run_timeout: 3000,
     };

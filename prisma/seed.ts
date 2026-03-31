@@ -337,14 +337,46 @@ int main() {
         python: `def sum_array(nums):
     # Return the sum of all numbers in the array
     pass`,
-        java: `public int sumArray(int[] nums) {
-    // Return the sum of all numbers in the array
+        java: `import java.util.*;
+
+public class Solution {
+    public int sumArray(int[] nums) {
+        // Return the sum of all numbers in the array
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [1,2,3,4,5])
+        // TODO: Create Solution instance
+        // TODO: Call sumArray method
+        // TODO: Print result
+    }
 }`,
-        c: `int sumArray(int* nums, int numsSize) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int sumArray(int* nums, int numsSize) {
     // Return the sum of all numbers in the array
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,3,4,5])
+    // TODO: Call sumArray function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int sumArray(int* nums, int numsSize) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int sumArray(int* nums, int numsSize) {
     // Return the sum of all numbers in the array
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,3,4,5])
+    // TODO: Call sumArray function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
@@ -381,14 +413,46 @@ int main() {
         python: `def count_length(arr):
     # Return the number of elements
     pass`,
-        java: `public int countLength(int[] arr) {
-    // Return the number of elements
+        java: `import java.util.*;
+
+public class Solution {
+    public int countLength(int[] arr) {
+        // Return the number of elements
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [1,2,3])
+        // TODO: Create Solution instance
+        // TODO: Call countLength method
+        // TODO: Print result
+    }
 }`,
-        c: `int countLength(int* arr, int arrSize) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int countLength(int* arr, int arrSize) {
     // Return the number of elements
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,3])
+    // TODO: Call countLength function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int countLength(int* arr, int arrSize) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int countLength(int* arr, int arrSize) {
     // Return the number of elements
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,3])
+    // TODO: Call countLength function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
@@ -612,8 +676,19 @@ You can return the answer in any order.`,
         python: `def two_sum(nums, target):
     # Your code here
     pass`,
-        java: `public int[] twoSum(int[] nums, int target) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array and target from stdin
+        // TODO: Create Solution instance
+        // TODO: Call twoSum method
+        // TODO: Print result in JSON format: [index1, index2]
+    }
 }`,
         c: `#include <stdio.h>
 #include <stdlib.h>
@@ -675,14 +750,46 @@ You must do this by modifying the input array in-place with O(1) extra memory.`,
         python: `def reverse_string(s):
     # Your code here
     pass`,
-        java: `public void reverseString(char[] s) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public void reverseString(char[] s) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: ["h","e","l","l","o"])
+        // TODO: Create Solution instance
+        // TODO: Call reverseString method
+        // TODO: Print result in JSON format: ["o","l","l","e","h"]
+    }
 }`,
-        c: `void reverseString(char* s, int sSize) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+void reverseString(char* s, int sSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: ["h","e","l","l","o"])
+    // TODO: Call reverseString function
+    // TODO: Print result in JSON format: ["o","l","l","e","h"]
+    return 0;
 }`,
-        cpp: `void reverseString(char* s, int sSize) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+void reverseString(char* s, int sSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: ["h","e","l","l","o"])
+    // TODO: Call reverseString function
+    // TODO: Print result in JSON format: ["o","l","l","e","h"]
+    return 0;
 }`,
       },
       testCases: [
@@ -776,14 +883,46 @@ A **subarray** is a contiguous non-empty sequence of elements within an array.`,
         python: `def max_sub_array(nums):
     # Your code here
     pass`,
-        java: `public int maxSubArray(int[] nums) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public int maxSubArray(int[] nums) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [-2,1,-3,4,-1,2,1,-5,4])
+        // TODO: Create Solution instance
+        // TODO: Call maxSubArray method
+        // TODO: Print result
+    }
 }`,
-        c: `int maxSubArray(int* nums, int numsSize) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int maxSubArray(int* nums, int numsSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [-2,1,-3,4,-1,2,1,-5,4])
+    // TODO: Call maxSubArray function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int maxSubArray(int* nums, int numsSize) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int maxSubArray(int* nums, int numsSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [-2,1,-3,4,-1,2,1,-5,4])
+    // TODO: Call maxSubArray function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
@@ -827,14 +966,48 @@ You must write an algorithm with \`O(log n)\` runtime complexity.`,
         python: `def search(nums, target):
     # Your code here
     pass`,
-        java: `public int search(int[] nums, int target) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public int search(int[] nums, int target) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [-1,0,3,5,9,12])
+        // TODO: Parse target from stdin
+        // TODO: Call search method
+        // TODO: Print result
+    }
 }`,
-        c: `int search(int* nums, int numsSize, int target) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int search(int* nums, int numsSize, int target) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [-1,0,3,5,9,12])
+    // TODO: Parse target from stdin
+    // TODO: Call search function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int search(int* nums, int numsSize, int target) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int search(int* nums, int numsSize, int target) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [-1,0,3,5,9,12])
+    // TODO: Parse target from stdin
+    // TODO: Call search function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
@@ -869,8 +1042,17 @@ Return the head of the merged linked list.`,
         python: `def merge_two_lists(list1, list2):
     # Your code here
     pass`,
-        java: `public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-    // Your code here
+        java: `public class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input lists from stdin (format: [1,2,4] and [1,3,4])
+        // TODO: Create Solution instance
+        // TODO: Call mergeTwoLists method
+        // TODO: Print result in JSON format: [1,1,2,3,4,4]
+    }
 }`,
         c: `struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
     // Your code here
@@ -1014,14 +1196,46 @@ Return the maximum amount of water a container can store.`,
         python: `def max_area(height):
     # Your code here
     pass`,
-        java: `public int maxArea(int[] height) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public int maxArea(int[] height) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [1,8,6,2,5,4,8,3,7])
+        // TODO: Create Solution instance
+        // TODO: Call maxArea method
+        // TODO: Print result
+    }
 }`,
-        c: `int maxArea(int* height, int heightSize) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int maxArea(int* height, int heightSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,8,6,2,5,4,8,3,7])
+    // TODO: Call maxArea function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int maxArea(int* height, int heightSize) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int maxArea(int* height, int heightSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,8,6,2,5,4,8,3,7])
+    // TODO: Call maxArea function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
@@ -1105,14 +1319,46 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
         python: `def max_profit(prices):
     # Your code here
     pass`,
-        java: `public int maxProfit(int[] prices) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public int maxProfit(int[] prices) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [7,1,5,3,6,4])
+        // TODO: Create Solution instance
+        // TODO: Call maxProfit method
+        // TODO: Print result
+    }
 }`,
-        c: `int maxProfit(int* prices, int pricesSize) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int maxProfit(int* prices, int pricesSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [7,1,5,3,6,4])
+    // TODO: Call maxProfit function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int maxProfit(int* prices, int pricesSize) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int maxProfit(int* prices, int pricesSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [7,1,5,3,6,4])
+    // TODO: Call maxProfit function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
@@ -1144,8 +1390,19 @@ Notice that the solution set must not contain duplicate triplets.`,
         python: `def three_sum(nums):
     # Your code here
     pass`,
-        java: `public List<List<Integer>> threeSum(int[] nums) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [-1,0,1,2,-1,-4])
+        // TODO: Create Solution instance
+        // TODO: Call threeSum method
+        // TODO: Print result in JSON format: [[-1,-1,2],[-1,0,1]]
+    }
 }`,
         c: `#include <stdio.h>
 #include <stdlib.h>
@@ -1271,14 +1528,48 @@ You may assume that you have an infinite number of each kind of coin.`,
         python: `def coin_change(coins, amount):
     # Your code here
     pass`,
-        java: `public int coinChange(int[] coins, int amount) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public int coinChange(int[] coins, int amount) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [1,2,5])
+        // TODO: Parse amount from stdin
+        // TODO: Call coinChange method
+        // TODO: Print result
+    }
 }`,
-        c: `int coinChange(int* coins, int coinsSize, int amount) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int coinChange(int* coins, int coinsSize, int amount) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,5])
+    // TODO: Parse amount from stdin
+    // TODO: Call coinChange function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int coinChange(int* coins, int coinsSize, int amount) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int coinChange(int* coins, int coinsSize, int amount) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [1,2,5])
+    // TODO: Parse amount from stdin
+    // TODO: Call coinChange function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
@@ -1309,14 +1600,46 @@ You may assume that you have an infinite number of each kind of coin.`,
         python: `def trap(height):
     # Your code here
     pass`,
-        java: `public int trap(int[] height) {
-    // Your code here
+        java: `import java.util.*;
+
+public class Solution {
+    public int trap(int[] height) {
+        // Your code here
+    }
+
+    public static void main(String[] args) {
+        // TODO: Parse input array from stdin (format: [0,1,0,2,1,0,1,3,2,1,2,1])
+        // TODO: Create Solution instance
+        // TODO: Call trap method
+        // TODO: Print result
+    }
 }`,
-        c: `int trap(int* height, int heightSize) {
+        c: `#include <stdio.h>
+#include <stdlib.h>
+
+int trap(int* height, int heightSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [0,1,0,2,1,0,1,3,2,1,2,1])
+    // TODO: Call trap function
+    // TODO: Print result
+    return 0;
 }`,
-        cpp: `int trap(int* height, int heightSize) {
+        cpp: `#include <iostream>
+#include <vector>
+using namespace std;
+
+int trap(int* height, int heightSize) {
     // Your code here
+}
+
+int main() {
+    // TODO: Parse input array from stdin (format: [0,1,0,2,1,0,1,3,2,1,2,1])
+    // TODO: Call trap function
+    // TODO: Print result
+    return 0;
 }`,
       },
       testCases: [
