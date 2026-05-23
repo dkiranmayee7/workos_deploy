@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const params = await context.params;
-
+//User Login will be saved only if it directly stored in the database.
     const user = await prisma.user.findUnique({
       where: { username: params.username },
       select: {
@@ -90,7 +90,7 @@ export async function GET(
       distinct: ['problemId'],
       orderBy: { submittedAt: 'desc' },
     });
-
+//We use Github OAuth to get to sync the repositories of the user, and if any security is required, It will be taking the security Measures.
     let githubRepos: any[] = [];
     try {
       githubRepos = await prisma.gitHubRepo.findMany({
@@ -125,3 +125,5 @@ export async function GET(
     );
   }
 }
+//Json files will be responded and also executes the node.js files and typescript files at the same time.
+//Files which are used to fetch the data from the database and also used to send the data to the frontend.

@@ -21,7 +21,7 @@ for lang in "${languages[@]}"; do
   echo "Installing $lang..."
   curl -s -X POST http://localhost:2000/api/v2/packages -H "Content-Type: application/json" -d "{\"language\": \"$lang\", \"version\": \"*\"}" > /dev/null
 done
-
+#Runtimes of different languages will be installed and then it will be used for the code execution/.
 echo "Installed runtimes:"
 curl -s http://localhost:2000/api/v2/runtimes | jq -r '.[].language' 2>/dev/null || curl -s http://localhost:2000/api/v2/runtimes
 

@@ -16,7 +16,7 @@ export const signupSchema = z.object({
     .regex(/[^a-zA-Z0-9]/, 'Password must contain at least one special character'),
   role: z.enum(['STUDENT', 'COMPANY']).optional().default('STUDENT'),
   companyName: z.string().optional(),
-  companyWebsite: z.string().url().optional().or(z.literal('')),
+  companyWebsite: z.string().url().optional().or(z.literal('')), 
 });
 
 export const loginSchema = z.object({
@@ -27,3 +27,5 @@ export const loginSchema = z.object({
 
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+//
+//The Login status is input and infer type to be password for continuing the process of login and signup.

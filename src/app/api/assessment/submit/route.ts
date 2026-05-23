@@ -58,7 +58,7 @@ Based on this score, provide a brief (2-3 sentences) personalized message:
 3. Be encouraging
 
 Keep it concise and motivating.`;
-
+//Feedback of AI Insights.
       aiFeedback = await generateContent(prompt);
     } catch (aiError) {
       console.error('AI feedback error:', aiError);
